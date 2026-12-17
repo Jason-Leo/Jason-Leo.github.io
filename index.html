@@ -524,20 +524,99 @@
     white-space: nowrap;
   }
 
-  /* ===== Education ===== */
+  /* ===== Education Timeline ===== */
+  .edu-timeline {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding-left: 26px;
+  }
+  .edu-timeline::before {
+    content: '';
+    position: absolute;
+    left: 7px;
+    top: 12px;
+    bottom: 12px;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--accent), var(--teal), var(--hairline));
+    border-radius: 2px;
+  }
+  .edu-node {
+    position: relative;
+  }
+  .edu-dot {
+    position: absolute;
+    left: -25px;
+    top: 22px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 3px solid var(--accent);
+    box-shadow: 0 0 0 4px var(--accent-soft);
+    z-index: 1;
+  }
+  .edu-node.future .edu-dot {
+    border-color: var(--teal);
+    box-shadow: 0 0 0 4px var(--teal-soft);
+  }
+  .edu-node.past .edu-dot {
+    border-color: var(--text-dim);
+    box-shadow: none;
+  }
+  .edu-card {
+    display: grid;
+    grid-template-columns: 1fr 220px;
+    gap: 20px;
+    align-items: center;
+    padding: 20px 22px;
+    border-radius: var(--radius-lg);
+    background: var(--surface-subtle);
+    border: 1px solid var(--hairline-subtle);
+    transition: border-color 0.2s ease, transform 0.2s ease;
+  }
+  .edu-card:hover {
+    border-color: var(--accent-border);
+    transform: translateY(-1px);
+  }
   .edu-top {
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
     flex-wrap: wrap;
-    gap: 10px;
-    margin-bottom: 18px;
+    gap: 8px;
+    margin-bottom: 10px;
   }
   .edu-school {
     font-size: 17px;
     font-weight: 700;
     color: var(--text);
     font-family: var(--font-display);
+  }
+  .edu-degree {
+    font-size: 13.5px;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+  .edu-photo-wrap {
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    aspect-ratio: 16 / 10;
+    border: 1px solid var(--hairline);
+    cursor: zoom-in;
+    position: relative;
+    background: var(--glass-bg-strong);
+  }
+  .edu-photo-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+  }
+  .edu-photo-wrap:hover img {
+    transform: scale(1.06);
   }
   .date-pill {
     font-family: var(--font-mono);
@@ -552,42 +631,42 @@
   .course-grid {
     display: flex;
     flex-wrap: wrap;
-    gap: 10px;
-    margin-bottom: 18px;
+    gap: 8px;
+    margin: 12px 0 14px;
   }
   .course-pill {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
-    padding: 7px 13px;
-    border-radius: 10px;
-    background: var(--surface-subtle);
+    gap: 7px;
+    padding: 5px 11px;
+    border-radius: 9px;
+    background: var(--glass-bg-strong);
     border: 1px solid var(--hairline-subtle);
-    font-size: 13.5px;
+    font-size: 13px;
     color: var(--text-secondary);
     font-weight: 500;
   }
   .course-score {
     font-family: var(--font-mono);
-    font-size: 12.5px;
+    font-size: 12px;
     font-weight: 700;
     color: var(--accent);
     background: var(--accent-soft);
-    padding: 1px 7px;
-    border-radius: 6px;
+    padding: 1px 6px;
+    border-radius: 5px;
   }
   .lang-badges {
     display: flex;
     flex-wrap: wrap;
-    gap: 10px;
+    gap: 8px;
   }
   .lang-badge {
     font-family: var(--font-mono);
-    font-size: 13px;
+    font-size: 12.5px;
     font-weight: 600;
     color: var(--teal);
     background: var(--teal-soft);
-    padding: 5px 13px;
+    padding: 4px 12px;
     border-radius: 999px;
   }
 
@@ -625,6 +704,37 @@
     margin-bottom: 16px;
     text-align: justify;
   }
+  .arch-figure {
+    margin: 18px 0;
+    padding: 12px;
+    border-radius: var(--radius-lg);
+    background: var(--surface-subtle);
+    border: 1px solid var(--hairline-subtle);
+    cursor: zoom-in;
+    transition: border-color 0.2s ease;
+  }
+  .arch-figure:hover {
+    border-color: var(--accent-border);
+  }
+  .arch-figure img {
+    width: 100%;
+    max-height: 360px;
+    object-fit: contain;
+    background: #ffffff;
+    border-radius: var(--radius-md);
+    display: block;
+    transition: transform 0.35s ease;
+  }
+  .arch-figure:hover img {
+    transform: scale(1.015);
+  }
+  .arch-caption {
+    margin-top: 10px;
+    font-size: 12.5px;
+    color: var(--text-muted);
+    text-align: center;
+    font-family: var(--font-mono);
+  }
   .paper-work-box {
     background: var(--surface-subtle);
     border: 1px solid var(--hairline-subtle);
@@ -646,7 +756,7 @@
   .intern-list {
     display: flex;
     flex-direction: column;
-    gap: 24px;
+    gap: 20px;
   }
   .intern-item {
     position: relative;
@@ -659,6 +769,90 @@
   .intern-item:hover {
     border-color: var(--accent-border);
     transform: translateY(-1px);
+  }
+  .intern-layout {
+    display: grid;
+    grid-template-columns: 1fr 220px;
+    gap: 20px;
+    align-items: center;
+  }
+  .intern-photo-wrap {
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    aspect-ratio: 16 / 10;
+    border: 1px solid var(--hairline);
+    cursor: zoom-in;
+    background: var(--glass-bg-strong);
+  }
+  .intern-photo-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+  }
+  .intern-photo-wrap:hover img {
+    transform: scale(1.06);
+  }
+
+  /* ===== Glass Lightbox ===== */
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 300;
+    background: rgba(15, 23, 42, 0.74);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.22s ease;
+  }
+  .lightbox.open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .lightbox-inner {
+    position: relative;
+    max-width: min(960px, 94vw);
+    max-height: 88vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+  .lightbox-img {
+    max-width: 100%;
+    max-height: 78vh;
+    border-radius: var(--radius-lg);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    object-fit: contain;
+    background: #ffffff;
+  }
+  .lightbox-caption {
+    color: #f1f5f9;
+    font-size: 14px;
+    font-weight: 500;
+    text-align: center;
+  }
+  .lightbox-close {
+    position: absolute;
+    top: -14px;
+    right: -14px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: rgba(15, 23, 42, 0.78);
+    color: #fff;
+    font-size: 18px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
   .intern-header {
     display: flex;
@@ -988,6 +1182,14 @@
     .dual-grid {
       grid-template-columns: 1fr;
     }
+    .edu-card,
+    .intern-layout {
+      grid-template-columns: 1fr;
+    }
+    .edu-photo-wrap,
+    .intern-photo-wrap {
+      max-width: 360px;
+    }
     .gallery-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
@@ -1244,7 +1446,7 @@
     </div>
   </section>
 
-  <!-- ====== 教育经历 ====== -->
+  <!-- ====== 教育经历（时间轴 + 校园配图） ====== -->
   <section class="glass-card" id="education">
     <div class="section-head">
       <div class="section-title-group">
@@ -1253,28 +1455,83 @@
         </div>
         <h2 class="section-title" data-i18n="edu_title">教育经历</h2>
       </div>
-      <span class="date-pill" data-i18n="edu_date">2023.09 – 2027.06</span>
+      <span class="date-pill" data-i18n="edu_span">2020 – 2030</span>
     </div>
 
-    <div class="edu-top">
-      <div class="edu-school" data-i18n="edu_school">长沙理工大学 · 计算机学院 · 软件工程</div>
-    </div>
+    <div class="edu-timeline">
+      <!-- 中南大学 -->
+      <article class="edu-node future">
+        <span class="edu-dot" aria-hidden="true"></span>
+        <div class="edu-card">
+          <div>
+            <div class="edu-top">
+              <div>
+                <div class="edu-school" data-i18n="edu_csu_name">中南大学</div>
+                <div class="edu-degree" data-i18n="edu_csu_desc">硕士阶段 · 计算机 / 软件工程（未来展望）</div>
+              </div>
+              <span class="date-pill" data-i18n="edu_csu_date">2027.09 – 2030.06</span>
+            </div>
+          </div>
+          <div class="edu-photo-wrap" data-zoom-src="assets/edu-csu.jpg" data-zoom-caption-key="edu_csu_name">
+            <img src="assets/edu-csu.jpg" alt="中南大学" loading="lazy">
+          </div>
+        </div>
+      </article>
 
-    <div class="course-grid">
-      <div class="course-pill"><span data-i18n="course_python">Python 程序设计</span><span class="course-score">100</span></div>
-      <div class="course-pill"><span data-i18n="course_linear">线性代数</span><span class="course-score">100</span></div>
-      <div class="course-pill"><span data-i18n="course_physics">大学物理</span><span class="course-score">99</span></div>
-      <div class="course-pill"><span data-i18n="course_discrete">离散结构</span><span class="course-score">98</span></div>
-      <div class="course-pill"><span data-i18n="course_mobile">移动开发技术</span><span class="course-score">98</span></div>
-    </div>
+      <!-- 长沙理工大学 -->
+      <article class="edu-node current">
+        <span class="edu-dot" aria-hidden="true"></span>
+        <div class="edu-card">
+          <div>
+            <div class="edu-top">
+              <div>
+                <div class="edu-school" data-i18n="edu_school">长沙理工大学 · 计算机学院 · 软件工程</div>
+                <div class="edu-degree" data-i18n="edu_csust_desc">工学学士 · 本科在读（专业排名 2 / 163，前 1.2%）</div>
+              </div>
+              <span class="date-pill" data-i18n="edu_date">2023.09 – 2027.06</span>
+            </div>
 
-    <div class="lang-badges">
-      <span class="lang-badge">CET-4 · 510</span>
-      <span class="lang-badge">CET-6 · 509</span>
+            <div class="course-grid">
+              <div class="course-pill"><span data-i18n="course_python">Python 程序设计</span><span class="course-score">100</span></div>
+              <div class="course-pill"><span data-i18n="course_linear">线性代数</span><span class="course-score">100</span></div>
+              <div class="course-pill"><span data-i18n="course_physics">大学物理</span><span class="course-score">99</span></div>
+              <div class="course-pill"><span data-i18n="course_discrete">离散结构</span><span class="course-score">98</span></div>
+              <div class="course-pill"><span data-i18n="course_mobile">移动开发技术</span><span class="course-score">98</span></div>
+            </div>
+
+            <div class="lang-badges">
+              <span class="lang-badge">CET-4 · 510</span>
+              <span class="lang-badge">CET-6 · 509</span>
+            </div>
+          </div>
+          <div class="edu-photo-wrap" data-zoom-src="assets/edu-csust.jpg" data-zoom-caption-key="edu_school">
+            <img src="assets/edu-csust.jpg" alt="长沙理工大学" loading="lazy">
+          </div>
+        </div>
+      </article>
+
+      <!-- 长郡中学 -->
+      <article class="edu-node past">
+        <span class="edu-dot" aria-hidden="true"></span>
+        <div class="edu-card">
+          <div>
+            <div class="edu-top">
+              <div>
+                <div class="edu-school" data-i18n="edu_cj_name">长郡中学</div>
+                <div class="edu-degree" data-i18n="edu_cj_desc">高中阶段 · 湖南长沙</div>
+              </div>
+              <span class="date-pill">2020.09 – 2023.06</span>
+            </div>
+          </div>
+          <div class="edu-photo-wrap" data-zoom-src="assets/edu-changjun.jpg" data-zoom-caption-key="edu_cj_name">
+            <img src="assets/edu-changjun.jpg" alt="长郡中学" loading="lazy">
+          </div>
+        </div>
+      </article>
     </div>
   </section>
 
-  <!-- ====== 科研论文经历 ====== -->
+  <!-- ====== 科研论文经历（含架构图） ====== -->
   <section class="glass-card" id="research">
     <div class="section-head">
       <div class="section-title-group">
@@ -1300,13 +1557,18 @@
       针对路面细裂缝样本稀缺、对比度低、细小裂纹易漏检断裂的问题，提出 CrackDINO 混合分割框架：以自监督预训练大模型 DINOv3 作为特征编码器提取全局语义；自研 RGMFP 补充浅层细节、CAS 增强弱裂缝特征、CHMD 渐进解码重构轮廓，三重模块联合优化 U-Net 分割头，融合 Transformer 全局语义与 CNN 局部细节。在公开裂缝数据集上较基线模型 mIoU 提升明显，整体性能优于多款主流分割算法。
     </p>
 
+    <figure class="arch-figure" data-zoom-src="assets/crackdino-arch.jpg" data-zoom-caption-key="arch_caption">
+      <img src="assets/crackdino-arch.jpg" alt="CrackDINO Architecture Diagram" loading="lazy">
+      <figcaption class="arch-caption" data-i18n="arch_caption">Fig. 1 · CrackDINO 整体网络架构图（点击查看大图）</figcaption>
+    </figure>
+
     <div class="paper-work-box">
       <span class="paper-work-label" data-i18n="paper_work_prefix">本人工作：</span>
       <span data-i18n="paper_work">独立完成数据集标注预处理、模型 PyTorch 代码搭建；复现 DINOv2、SAM3、U-Net 等主流算法做横向对比，设计多组消融实验验证自研模块有效性，完成实验可视化、论文全文撰写及 ICIC 2026 投稿全流程。</span>
     </div>
   </section>
 
-  <!-- ====== 实习经历 ====== -->
+  <!-- ====== 实习经历（含公司大楼配图） ====== -->
   <section class="glass-card" id="internship">
     <div class="section-head">
       <div class="section-title-group">
@@ -1320,55 +1582,69 @@
     <div class="intern-list">
       <!-- 金蝶 -->
       <article class="intern-item">
-        <div class="intern-header">
+        <div class="intern-layout">
           <div>
-            <div class="intern-company" data-i18n="intern1_company">金蝶软件（中国）有限公司</div>
-            <div class="intern-sub">
-              <span class="intern-role" data-i18n="intern1_role">管易研发部门 · 前端实习生</span>
-              <span>·</span>
-              <span data-i18n="intern1_org">公司规模 1000–9999 人</span>
+            <div class="intern-header">
+              <div>
+                <div class="intern-company" data-i18n="intern1_company">金蝶软件（中国）有限公司</div>
+                <div class="intern-sub">
+                  <span class="intern-role" data-i18n="intern1_role">管易研发部门 · 前端实习生</span>
+                  <span>·</span>
+                  <span data-i18n="intern1_org">公司规模 1000–9999 人</span>
+                </div>
+              </div>
+              <span class="date-pill">2026.01 – 2026.03</span>
             </div>
+            <div class="tech-tags">
+              <span class="tech-tag">React</span>
+              <span class="tech-tag">TypeScript</span>
+              <span class="tech-tag">Ant Design</span>
+              <span class="tech-tag">Less</span>
+              <span class="tech-tag">Webpack</span>
+              <span class="tech-tag">Zustand</span>
+            </div>
+            <p class="intern-work" data-i18n="intern1_work">
+              参与千牛平台易工单 ERP 插件开发，依托 JSON Schema 搭建低代码表单渲染能力，封装通用 Hook 与全局状态管理方案，落地快捷录入、数据联动等业务功能，通过组件与状态优化精简重复代码、提升工单处理效率。
+            </p>
           </div>
-          <span class="date-pill">2026.01 – 2026.03</span>
+          <div class="intern-photo-wrap" data-zoom-src="assets/company-kingdee.jpg" data-zoom-caption-key="intern1_company">
+            <img src="assets/company-kingdee.jpg" alt="金蝶软件大楼" loading="lazy">
+          </div>
         </div>
-        <div class="tech-tags">
-          <span class="tech-tag">React</span>
-          <span class="tech-tag">TypeScript</span>
-          <span class="tech-tag">Ant Design</span>
-          <span class="tech-tag">Less</span>
-          <span class="tech-tag">Webpack</span>
-          <span class="tech-tag">Zustand</span>
-        </div>
-        <p class="intern-work" data-i18n="intern1_work">
-          参与千牛平台易工单 ERP 插件开发，依托 JSON Schema 搭建低代码表单渲染能力，封装通用 Hook 与全局状态管理方案，落地快捷录入、数据联动等业务功能，通过组件与状态优化精简重复代码、提升工单处理效率。
-        </p>
       </article>
 
       <!-- 聚恒 -->
       <article class="intern-item">
-        <div class="intern-header">
+        <div class="intern-layout">
           <div>
-            <div class="intern-company" data-i18n="intern2_company">湖南聚恒科技有限公司</div>
-            <div class="intern-sub">
-              <span class="intern-role" data-i18n="intern2_role">前端实习生</span>
-              <span>·</span>
-              <span data-i18n="intern2_org">公司规模 1000–9999 人</span>
+            <div class="intern-header">
+              <div>
+                <div class="intern-company" data-i18n="intern2_company">湖南聚恒科技有限公司</div>
+                <div class="intern-sub">
+                  <span class="intern-role" data-i18n="intern2_role">前端实习生</span>
+                  <span>·</span>
+                  <span data-i18n="intern2_org">公司规模 1000–9999 人</span>
+                </div>
+              </div>
+              <span class="date-pill">2025.06 – 2025.09</span>
             </div>
+            <div class="tech-tags">
+              <span class="tech-tag">Vue</span>
+              <span class="tech-tag">JavaScript</span>
+              <span class="tech-tag">UniApp</span>
+              <span class="tech-tag">Pinia</span>
+              <span class="tech-tag">Vite</span>
+              <span class="tech-tag">ECharts</span>
+              <span class="tech-tag">Uview-plus</span>
+            </div>
+            <p class="intern-work" data-i18n="intern2_work">
+              参与广告主后台、辅警招考 UniApp 项目开发，基于 RBAC 搭建多角色权限管控体系，二次封装通用表单组件完成复杂广告配置业务；通过分包构建、代码压缩、虚拟列表等方案优化包体积与大数据列表渲染性能，运用设计模式封装 ECharts 可视化组件，实现多端业务高效落地。
+            </p>
           </div>
-          <span class="date-pill">2025.06 – 2025.09</span>
+          <div class="intern-photo-wrap" data-zoom-src="assets/company-juheng.jpg" data-zoom-caption-key="intern2_company">
+            <img src="assets/company-juheng.jpg" alt="湖南聚恒科技大楼" loading="lazy">
+          </div>
         </div>
-        <div class="tech-tags">
-          <span class="tech-tag">Vue</span>
-          <span class="tech-tag">JavaScript</span>
-          <span class="tech-tag">UniApp</span>
-          <span class="tech-tag">Pinia</span>
-          <span class="tech-tag">Vite</span>
-          <span class="tech-tag">ECharts</span>
-          <span class="tech-tag">Uview-plus</span>
-        </div>
-        <p class="intern-work" data-i18n="intern2_work">
-          参与广告主后台、辅警招考 UniApp 项目开发，基于 RBAC 搭建多角色权限管控体系，二次封装通用表单组件完成复杂广告配置业务；通过分包构建、代码压缩、虚拟列表等方案优化包体积与大数据列表渲染性能，运用设计模式封装 ECharts 可视化组件，实现多端业务高效落地。
-        </p>
       </article>
     </div>
   </section>
@@ -1435,6 +1711,15 @@
 
 </main>
 
+<!-- ====== Glass Lightbox Modal ====== -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image Preview">
+  <div class="lightbox-inner">
+    <button class="lightbox-close" id="lightbox-close" type="button" aria-label="关闭">×</button>
+    <img class="lightbox-img" id="lightbox-img" src="" alt="">
+    <div class="lightbox-caption" id="lightbox-caption"></div>
+  </div>
+</div>
+
 <!-- ====== Fixed Vinyl Record Music Player (颜人中 · 缓缓) ====== -->
 <div class="vinyl-player" id="vinyl-player">
   <button class="vinyl-toggle" id="vinyl-toggle" type="button" title="播放 / 暂停《缓缓》" aria-label="播放或暂停背景音乐">
@@ -1497,7 +1782,15 @@ const i18n = {
     copied_prefix: "已复制",
     // Education
     edu_title: "教育经历",
+    edu_span: "2020 – 2030",
+    edu_csu_name: "中南大学",
+    edu_csu_desc: "硕士阶段 · 计算机 / 软件工程（未来展望）",
+    edu_csu_date: "2027.09 – 2030.06",
     edu_school: "长沙理工大学 · 计算机学院 · 软件工程",
+    edu_csust_desc: "工学学士 · 本科在读（专业排名 2 / 163，前 1.2%）",
+    edu_cj_name: "长郡中学",
+    edu_cj_desc: "高中阶段 · 湖南长沙",
+    arch_caption: "Fig. 1 · CrackDINO 整体网络架构图（点击查看大图）",
     edu_date: "2023.09 – 2027.06",
     edu_avg: "加权平均分",
     edu_rank: "专业排名",
@@ -1578,7 +1871,15 @@ const i18n = {
     copied_prefix: "Copied",
     // Education
     edu_title: "Education",
+    edu_span: "2020 – 2030",
+    edu_csu_name: "Central South University (CSU)",
+    edu_csu_desc: "M.S. Candidate (Planned) · Computer Science / Software Engineering",
+    edu_csu_date: "2027.09 – 2030.06",
     edu_school: "Changsha University of Science & Technology · School of Computer and Communication Engineering · Software Engineering",
+    edu_csust_desc: "B.Eng. Undergraduate · Rank 2 / 163 (Top 1.2%)",
+    edu_cj_name: "Changjun High School",
+    edu_cj_desc: "High School · Changsha, Hunan",
+    arch_caption: "Fig. 1 · Overall Architecture of CrackDINO (Click to zoom)",
     edu_date: "2023.09 – 2027.06",
     edu_avg: "Weighted Average",
     edu_rank: "Rank",
@@ -1757,6 +2058,37 @@ const i18n = {
 
   window.addEventListener('scroll', updateActiveNav, { passive: true });
   updateActiveNav();
+
+  // --- Image Click-to-Zoom Lightbox ---
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightbox-img');
+  const lightboxCaption = document.getElementById('lightbox-caption');
+  const lightboxClose = document.getElementById('lightbox-close');
+
+  function closeLightbox() {
+    if (lightbox) lightbox.classList.remove('open');
+  }
+
+  document.querySelectorAll('[data-zoom-src]').forEach(el => {
+    el.addEventListener('click', () => {
+      if (!lightbox || !lightboxImg) return;
+      const src = el.getAttribute('data-zoom-src');
+      const capKey = el.getAttribute('data-zoom-caption-key');
+      lightboxImg.src = src;
+      lightboxCaption.textContent = (i18n[currentLang] && i18n[currentLang][capKey]) || '';
+      lightbox.classList.add('open');
+    });
+  });
+
+  if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
+  if (lightbox) {
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+  }
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeLightbox();
+  });
 
   // --- Fixed Vinyl Record Music Player ---
   const vinylPlayer = document.getElementById('vinyl-player');
