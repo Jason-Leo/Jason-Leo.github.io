@@ -1455,7 +1455,7 @@
   </button>
   <input type="file" id="bgm-file-input" accept="audio/*" hidden>
   <!-- 将《缓缓》音频文件放到仓库 assets/huanhuan.mp3 即可直接在线播放 -->
-  <audio id="bgm-audio" src="assets/huanhuan.mp3" loop preload="metadata"></audio>
+  <audio id="bgm-audio" src="assets/huanhuan.mp3" loop autoplay preload="auto"></audio>
 </div>
 
 <!-- ====== Toast Notification ====== -->
@@ -1785,6 +1785,25 @@ const i18n = {
     bgmAudio.addEventListener('ended', () => vinylPlayer.classList.remove('playing'));
     bgmAudio.addEventListener('pause', () => vinylPlayer.classList.remove('playing'));
     bgmAudio.addEventListener('play', () => vinylPlayer.classList.add('playing'));
+
+    // Try autoplay immediately; if blocked by browser policy, start on first user interaction
+    const startAutoplay = () => {
+      bgmAudio.play().then(() => {
+        vinylPlayer.classList.add('playing');
+      }).catch(() => {
+        const unlock = (e) => {
+          if (vinylToggle.contains(e.target)) return;
+          bgmAudio.play().then(() => {
+            vinylPlayer.classList.add('playing');
+          }).catch(() => {});
+          window.removeEventListener('pointerdown', unlock, true);
+          window.removeEventListener('keydown', unlock, true);
+        };
+        window.addEventListener('pointerdown', unlock, true);
+        window.addEventListener('keydown', unlock, true);
+      });
+    };
+    startAutoplay();
   }
 
   if (vinylUploadBtn && bgmInput && bgmAudio) {
