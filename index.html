@@ -1549,18 +1549,15 @@
       </div>
       <div class="paper-meta-row">
         <span class="meta-tag-accent" data-i18n="paper_author">第一作者</span>
-        <span class="meta-tag-accent" data-i18n="paper_venue">ICIC 2026 在投</span>
+        <span class="meta-tag-accent" data-i18n="paper_venue">ICIC 2026 · DOI: 10.65286/icic.v22i1.81246</span>
+        <a class="meta-tag-accent" href="http://poster-openaccess.com/article_detail.php?paper_id=5374&conf=ICIC&year=2026" target="_blank" rel="noopener noreferrer" style="text-decoration:none;display:inline-flex;align-items:center;gap:4px;" data-i18n="paper_link_openaccess">论文原文 ↗</a>
+        <a class="meta-tag-accent" href="https://www.researchgate.net/publication/411193384_CrackDINO_A_DINOv3-based_Hybrid_Framework_for_Fine-Grained_Crack_Segmentation" target="_blank" rel="noopener noreferrer" style="text-decoration:none;display:inline-flex;align-items:center;gap:4px;">ResearchGate ↗</a>
       </div>
     </div>
 
     <p class="paper-desc" data-i18n="paper_desc">
       针对路面细裂缝样本稀缺、对比度低、细小裂纹易漏检断裂的问题，提出 CrackDINO 混合分割框架：以自监督预训练大模型 DINOv3 作为特征编码器提取全局语义；自研 RGMFP 补充浅层细节、CAS 增强弱裂缝特征、CHMD 渐进解码重构轮廓，三重模块联合优化 U-Net 分割头，融合 Transformer 全局语义与 CNN 局部细节。在公开裂缝数据集上较基线模型 mIoU 提升明显，整体性能优于多款主流分割算法。
     </p>
-
-    <figure class="arch-figure" data-zoom-src="assets/crackdino-arch.jpg" data-zoom-caption-key="arch_caption">
-      <img src="assets/crackdino-arch.jpg" alt="CrackDINO Architecture Diagram" loading="lazy">
-      <figcaption class="arch-caption" data-i18n="arch_caption">Fig. 1 · CrackDINO 整体网络架构图（点击查看大图）</figcaption>
-    </figure>
 
     <div class="paper-work-box">
       <span class="paper-work-label" data-i18n="paper_work_prefix">本人工作：</span>
@@ -1804,7 +1801,8 @@ const i18n = {
     research_title: "科研论文经历",
     paper_date: "2026.03 – 至今",
     paper_author: "第一作者",
-    paper_venue: "ICIC 2026 在投",
+    paper_venue: "ICIC 2026 · DOI: 10.65286/icic.v22i1.81246",
+    paper_link_openaccess: "论文原文 ↗",
     paper_desc: "针对路面细裂缝样本稀缺、对比度低、细小裂纹易漏检断裂的问题，提出 CrackDINO 混合分割框架：以自监督预训练大模型 DINOv3 作为特征编码器提取全局语义；自研 RGMFP 补充浅层细节、CAS 增强弱裂缝特征、CHMD 渐进解码重构轮廓，三重模块联合优化 U-Net 分割头，融合 Transformer 全局语义与 CNN 局部细节。在公开裂缝数据集上较基线模型 mIoU 提升明显，整体性能优于多款主流分割算法。",
     paper_work_prefix: "本人工作：",
     paper_work: "独立完成数据集标注预处理、模型 PyTorch 代码搭建；复现 DINOv2、SAM3、U-Net 等主流算法做横向对比，设计多组消融实验验证自研模块有效性，完成实验可视化、论文全文撰写及 ICIC 2026 投稿全流程。",
@@ -1893,7 +1891,8 @@ const i18n = {
     research_title: "Research",
     paper_date: "2026.03 – Present",
     paper_author: "First Author",
-    paper_venue: "Under Review at ICIC 2026",
+    paper_venue: "ICIC 2026 · DOI: 10.65286/icic.v22i1.81246",
+    paper_link_openaccess: "Full Paper ↗",
     paper_desc: "Addressing challenges of scarce fine crack samples, low contrast, and missed detections in pavement crack segmentation, we propose CrackDINO — a hybrid segmentation framework. It leverages self-supervised pretrained DINOv3 as a feature encoder for global semantics, complemented by three self-developed modules: RGMFP for shallow detail supplementation, CAS for weak crack feature enhancement, and CHMD for progressive contour reconstruction. These modules jointly optimize a U-Net segmentation head, fusing Transformer global semantics with CNN local details. CrackDINO achieves significant mIoU improvements over baselines on public crack datasets, outperforming several mainstream segmentation algorithms.",
     paper_work_prefix: "My Contributions: ",
     paper_work: "Independently completed dataset annotation preprocessing and PyTorch model implementation; reproduced DINOv2, SAM3, U-Net, and other mainstream algorithms for horizontal comparison; designed multiple ablation studies to validate the effectiveness of self-developed modules; completed experimental visualization, full paper writing, and ICIC 2026 submission end-to-end.",
