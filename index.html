@@ -3,353 +3,734 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Jason-Leo's World</title>
+<meta name="description" content="李嘉杰 (Jiajie Li) — 长沙理工大学软件工程2023级本科生，聚焦计算机视觉、深度学习与前端工程开发。">
+<title>李嘉杰 · Jason-Leo's World</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230284c7'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='700' font-size='28'%3EJL%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #ffffff;
-    --card: #ffffff;
-    --text: #171717;
-    --text-secondary: #525252;
-    --text-muted: #737373;
-    --text-dim: #a3a3a3;
-    --border: #e5e5e5;
-    --border-light: #f5f5f5;
-    --tag-bg: #f5f5f5;
-    --tag-text: #525252;
-    --highlight-bg: #fafafa;
-    --highlight-text: #171717;
-    --highlight-border: #d4d4d4;
-    --ring: #e5e5e5;
-    --radius: 8px;
-    --radius-sm: 6px;
-    --gap: 32px;
+    --bg: #f3f6fb;
+    --glass-bg: rgba(255, 255, 255, 0.72);
+    --glass-bg-strong: rgba(255, 255, 255, 0.86);
+    --glass-hover: rgba(255, 255, 255, 0.9);
+    --glass-border: rgba(255, 255, 255, 0.85);
+    --hairline: rgba(15, 23, 42, 0.08);
+    --hairline-subtle: rgba(15, 23, 42, 0.05);
+
+    --text: #0f172a;
+    --text-secondary: #334155;
+    --text-muted: #64748b;
+    --text-dim: #94a3b8;
+
+    --accent: #0284c7;
+    --accent-soft: rgba(2, 132, 199, 0.10);
+    --accent-border: rgba(2, 132, 199, 0.22);
+    --teal: #0d9488;
+    --teal-soft: rgba(13, 148, 136, 0.10);
+    --amber: #b45309;
+    --amber-soft: rgba(217, 119, 6, 0.10);
+    --amber-border: rgba(217, 119, 6, 0.24);
+
+    --tag-bg: rgba(15, 23, 42, 0.045);
+    --tag-text: #334155;
+    --surface-subtle: rgba(241, 245, 249, 0.72);
+
+    --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.04);
+    --shadow-md: 0 10px 32px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.03);
+    --shadow-lg: 0 18px 44px rgba(15, 23, 42, 0.09);
+
+    --blob-1: rgba(56, 189, 248, 0.24);
+    --blob-2: rgba(45, 212, 191, 0.20);
+    --blob-3: rgba(251, 191, 36, 0.14);
+
+    --radius-xl: 24px;
+    --radius-lg: 18px;
+    --radius-md: 12px;
+    --radius-sm: 8px;
     --max-w: 1080px;
-    --font-mono: "SF Mono", "Fira Code", "Consolas", "Courier New", monospace;
+
+    --font-sans: "Inter", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    --font-display: "Plus Jakarta Sans", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: "JetBrains Mono", "SF Mono", "Fira Code", Consolas, monospace;
   }
 
   [data-theme="dark"] {
-    --bg: #121212;
-    --card: #121212;
-    --text: #f5f5f5;
-    --text-secondary: #d4d4d4;
-    --text-muted: #a3a3a3;
-    --text-dim: #737373;
-    --border: #262626;
-    --border-light: #1f1f1f;
-    --tag-bg: #1f1f1f;
-    --tag-text: #d4d4d4;
-    --highlight-bg: #1a1a1a;
-    --highlight-text: #f5f5f5;
-    --highlight-border: #404040;
-    --ring: #404040;
+    --bg: #0b111a;
+    --glass-bg: rgba(17, 25, 39, 0.68);
+    --glass-bg-strong: rgba(15, 23, 36, 0.84);
+    --glass-hover: rgba(26, 37, 56, 0.82);
+    --glass-border: rgba(255, 255, 255, 0.09);
+    --hairline: rgba(255, 255, 255, 0.09);
+    --hairline-subtle: rgba(255, 255, 255, 0.05);
+
+    --text: #f1f5f9;
+    --text-secondary: #cbd5e1;
+    --text-muted: #94a3b8;
+    --text-dim: #64748b;
+
+    --accent: #38bdf8;
+    --accent-soft: rgba(56, 189, 248, 0.13);
+    --accent-border: rgba(56, 189, 248, 0.28);
+    --teal: #2dd4bf;
+    --teal-soft: rgba(45, 212, 191, 0.13);
+    --amber: #fbbf24;
+    --amber-soft: rgba(251, 191, 36, 0.12);
+    --amber-border: rgba(251, 191, 36, 0.28);
+
+    --tag-bg: rgba(255, 255, 255, 0.06);
+    --tag-text: #cbd5e1;
+    --surface-subtle: rgba(15, 23, 42, 0.52);
+
+    --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.25);
+    --shadow-md: 0 12px 36px rgba(0, 0, 0, 0.36);
+    --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.5);
+
+    --blob-1: rgba(14, 165, 233, 0.16);
+    --blob-2: rgba(20, 184, 166, 0.13);
+    --blob-3: rgba(56, 189, 248, 0.09);
   }
 
-  * { margin: 0; padding: 0; box-sizing: border-box; }
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
 
-  html { scroll-behavior: smooth; scroll-padding-top: 100px; }
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 88px;
+  }
 
   body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
-    background: var(--bg);
+    font-family: var(--font-sans);
+    background-color: var(--bg);
     color: var(--text-secondary);
-    line-height: 1.75;
-    font-size: 16px;
-    font-weight: 400;
+    line-height: 1.7;
+    font-size: 15px;
     -webkit-font-smoothing: antialiased;
-    transition: background-color .3s, color .3s;
-    overflow-wrap: break-word;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    overflow-x: hidden;
+    position: relative;
   }
 
+  /* ===== Soft Ambient Background ===== */
+  .ambient-bg {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .ambient-blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(90px);
+    opacity: 0.9;
+    transition: background 0.4s ease;
+  }
+  .blob-1 {
+    width: 560px;
+    height: 560px;
+    top: -160px;
+    left: -120px;
+    background: radial-gradient(circle, var(--blob-1) 0%, transparent 70%);
+  }
+  .blob-2 {
+    width: 520px;
+    height: 520px;
+    top: 18%;
+    right: -140px;
+    background: radial-gradient(circle, var(--blob-2) 0%, transparent 70%);
+  }
+  .blob-3 {
+    width: 480px;
+    height: 480px;
+    bottom: -140px;
+    left: 28%;
+    background: radial-gradient(circle, var(--blob-3) 0%, transparent 70%);
+  }
+
+  /* ===== Sticky Glass Navbar ===== */
+  .navbar-wrap {
+    position: sticky;
+    top: 14px;
+    z-index: 100;
+    padding: 0 20px;
+    margin-bottom: 24px;
+  }
+  .navbar {
+    max-width: var(--max-w);
+    margin: 0 auto;
+    height: 60px;
+    padding: 0 18px 0 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    background: var(--glass-bg-strong);
+    backdrop-filter: blur(20px) saturate(160%);
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--shadow-md);
+    border-radius: 999px;
+    transition: background 0.3s, border-color 0.3s, box-shadow 0.3s;
+  }
+  .nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--text);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: -0.02em;
+    flex-shrink: 0;
+  }
+  .nav-brand-dot {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1.5px solid var(--accent-border);
+  }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .nav-links a {
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-muted);
+    padding: 6px 13px;
+    border-radius: 999px;
+    transition: color 0.2s, background-color 0.2s;
+    white-space: nowrap;
+  }
+  .nav-links a:hover {
+    color: var(--text);
+    background: var(--tag-bg);
+  }
+  .nav-links a.active {
+    color: var(--accent);
+    background: var(--accent-soft);
+    font-weight: 600;
+  }
+  .nav-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .icon-pill-btn {
+    height: 34px;
+    padding: 0 12px;
+    border-radius: 999px;
+    border: 1px solid var(--hairline);
+    background: var(--tag-bg);
+    color: var(--text-secondary);
+    font-size: 13px;
+    font-weight: 500;
+    font-family: inherit;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+  .icon-pill-btn:hover {
+    color: var(--text);
+    background: var(--glass-hover);
+    border-color: var(--accent-border);
+  }
+
+  .segmented-toggle {
+    display: inline-flex;
+    align-items: center;
+    background: var(--tag-bg);
+    border: 1px solid var(--hairline);
+    border-radius: 999px;
+    padding: 2px;
+    gap: 2px;
+  }
+  .seg-btn {
+    height: 28px;
+    min-width: 30px;
+    padding: 0 9px;
+    border-radius: 999px;
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 12px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+  }
+  .seg-btn:hover {
+    color: var(--text);
+  }
+  .seg-btn.active {
+    background: var(--glass-bg-strong);
+    color: var(--text);
+    box-shadow: var(--shadow-sm);
+  }
+
+  /* ===== Main Layout ===== */
   .container {
     max-width: var(--max-w);
     margin: 0 auto;
-    padding: 56px 20px 64px;
-  }
-
-  /* ===== Header ===== */
-  .header {
-    text-align: center;
-    padding: 40px 24px 36px;
-  }
-  .avatar {
-    width: 130px; height: 130px;
-    border-radius: 50%;
-    object-fit: cover;
-    display: block;
-    margin: 0 auto 24px;
-    border: 4px solid var(--ring);
-    transition: border-color .3s;
-    user-select: none;
-  }
-  .header h1 {
-    font-size: 34px;
-    font-weight: 300;
-    color: var(--text);
-    letter-spacing: -0.025em;
-    margin-bottom: 10px;
-  }
-  .header .subtitle {
-    font-size: 17px;
-    color: var(--text-muted);
-    font-weight: 300;
-    line-height: 1.8;
-  }
-  .header .subtitle strong {
-    font-weight: 500;
-    color: var(--text);
-  }
-
-  /* ===== Tab Navigation ===== */
-  .tab-nav {
+    padding: 8px 20px 72px;
     display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 4px 32px;
-    padding: 16px 0 36px;
-    border-bottom: 1px solid var(--border-light);
-    margin-bottom: 36px;
-  }
-  .tab-nav a {
-    position: relative;
-    text-decoration: none;
-    font-size: 16px;
-    font-weight: 400;
-    color: var(--text-muted);
-    padding: 4px 0;
-    transition: color .2s;
-    letter-spacing: -0.01em;
-  }
-  .tab-nav a:hover,
-  .tab-nav a.active {
-    color: var(--text);
-  }
-  .tab-nav a::after {
-    content: '';
-    position: absolute;
-    bottom: 0; left: 0;
-    width: 0; height: 2px;
-    background: var(--text);
-    transition: width .25s cubic-bezier(0.4, 0, 0.2, 1);
-  }
-  .tab-nav a:hover::after,
-  .tab-nav a.active::after {
-    width: 100%;
+    flex-direction: column;
+    gap: 22px;
   }
 
-  /* ===== Section Card ===== */
-  .section {
-    border: 1px solid transparent;
-    border-radius: var(--radius);
-    padding: 40px 40px;
+  /* ===== Glass Card Base ===== */
+  .glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(22px) saturate(150%);
+    -webkit-backdrop-filter: blur(22px) saturate(150%);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-md);
+    padding: 32px 36px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.3s ease, border-color 0.3s ease;
+  }
+  .glass-card:hover {
+    box-shadow: var(--shadow-lg);
+  }
+
+  .section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
     margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--hairline-subtle);
   }
-  .section-title {
-    font-size: 20px;
-    font-weight: 400;
-    color: var(--text);
-    margin-bottom: 28px;
-    padding-bottom: 14px;
-    border-bottom: 1px solid var(--border-light);
-    letter-spacing: -0.01em;
-  }
-
-  /* ===== Info Grid ===== */
-  .info-grid {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 12px 24px;
-  }
-  .info-item {
+  .section-title-group {
     display: flex;
-    align-items: baseline;
-    gap: 6px;
-    font-size: 15px;
-    color: var(--text-secondary);
+    align-items: center;
+    gap: 11px;
   }
-  .info-item .label {
-    color: var(--text-muted);
-    white-space: nowrap;
+  .section-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
     flex-shrink: 0;
   }
-  .info-item .value {
+  .section-title {
+    font-family: var(--font-display);
+    font-size: 19px;
+    font-weight: 700;
     color: var(--text);
+    letter-spacing: -0.02em;
+  }
+
+  /* ===== Hero Profile Card ===== */
+  .hero-card {
+    padding: 36px 40px;
+    display: grid;
+    grid-template-columns: 1.45fr 1fr;
+    gap: 32px;
+    align-items: center;
+  }
+  .hero-main {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .hero-identity {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+  }
+  .avatar-wrap {
+    position: relative;
+    flex-shrink: 0;
+  }
+  .avatar {
+    width: 96px;
+    height: 96px;
+    border-radius: 26px;
+    object-fit: cover;
+    display: block;
+    border: 3px solid var(--glass-border);
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.12);
+    user-select: none;
+  }
+  .hero-name {
+    font-family: var(--font-display);
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--text);
+    letter-spacing: -0.03em;
+    line-height: 1.2;
+    margin-bottom: 6px;
+  }
+  .hero-role {
+    font-size: 15.5px;
+    color: var(--text-secondary);
     font-weight: 500;
+  }
+  .hero-role strong {
+    color: var(--text);
+    font-weight: 600;
+  }
+  .hero-sub {
+    font-size: 13.5px;
+    color: var(--text-muted);
+    margin-top: 3px;
+  }
+
+  /* Compact Basic Info Pills (replacing old resume table) */
+  .meta-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .meta-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 13px;
+    color: var(--text-secondary);
+    background: var(--surface-subtle);
+    border: 1px solid var(--hairline-subtle);
+    padding: 4px 11px;
+    border-radius: 999px;
+    font-weight: 500;
+  }
+  .meta-pill svg {
+    color: var(--text-muted);
+    flex-shrink: 0;
+  }
+
+  /* Copyable Contact Buttons */
+  .contact-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .contact-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 13px;
+    border-radius: 11px;
+    border: 1px solid var(--hairline);
+    background: var(--glass-bg-strong);
+    color: var(--text);
+    font-size: 13px;
+    font-family: var(--font-mono);
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .contact-chip:hover {
+    border-color: var(--accent-border);
+    background: var(--accent-soft);
+    color: var(--accent);
+    transform: translateY(-1px);
+  }
+  .contact-chip .chip-label {
+    font-family: var(--font-sans);
+    color: var(--text-muted);
+    font-size: 12px;
+    font-weight: 500;
+  }
+  .contact-chip:hover .chip-label {
+    color: var(--accent);
+  }
+  .contact-chip .copy-icon {
+    opacity: 0.55;
+    transition: opacity 0.2s;
+  }
+  .contact-chip:hover .copy-icon {
+    opacity: 1;
+  }
+
+  /* Hero Right: Stat Modular Grid */
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .stat-tile {
+    background: var(--surface-subtle);
+    border: 1px solid var(--hairline-subtle);
+    border-radius: var(--radius-lg);
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 6px;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+  }
+  .stat-tile:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent-border);
+  }
+  .stat-tile.span-2 {
+    grid-column: span 2;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .stat-label {
+    font-size: 12.5px;
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+  .stat-value {
+    font-family: var(--font-display);
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--text);
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+  }
+  .stat-value span {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-muted);
+    margin-left: 2px;
+  }
+  .stat-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--teal-soft);
+    color: var(--teal);
+    font-size: 12.5px;
+    font-weight: 600;
+    white-space: nowrap;
   }
 
   /* ===== Education ===== */
-  .edu-header {
+  .edu-top {
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: 10px;
     margin-bottom: 18px;
   }
-  .edu-header .school {
+  .edu-school {
     font-size: 17px;
-    font-weight: 500;
+    font-weight: 700;
     color: var(--text);
+    font-family: var(--font-display);
   }
-  .edu-header .date {
-    font-size: 14px;
+  .date-pill {
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    font-weight: 500;
     color: var(--text-muted);
-    font-weight: 400;
+    background: var(--tag-bg);
+    padding: 4px 11px;
+    border-radius: 999px;
     white-space: nowrap;
   }
-  .edu-metrics {
+  .course-grid {
     display: flex;
     flex-wrap: wrap;
-    gap: 12px 28px;
+    gap: 10px;
     margin-bottom: 18px;
   }
-  .metric {
-    font-size: 15px;
-    color: var(--text-muted);
+  .course-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 13px;
+    border-radius: 10px;
+    background: var(--surface-subtle);
+    border: 1px solid var(--hairline-subtle);
+    font-size: 13.5px;
+    color: var(--text-secondary);
+    font-weight: 500;
   }
-  .metric strong {
-    color: var(--text);
-    font-size: 17px;
-    font-weight: 600;
-  }
-  .courses {
-    font-size: 14.5px;
-    color: var(--text-muted);
-    line-height: 1.9;
-  }
-  .courses b { color: var(--text); font-weight: 500; }
-  .course-highlight {
-    display: inline-block;
-    font-weight: 600;
-    color: var(--text);
-    font-size: 13px;
+  .course-score {
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 1px 7px;
+    border-radius: 6px;
   }
   .lang-badges {
     display: flex;
+    flex-wrap: wrap;
     gap: 10px;
-    margin-top: 14px;
   }
   .lang-badge {
+    font-family: var(--font-mono);
     font-size: 13px;
-    background: var(--tag-bg);
-    color: var(--tag-text);
-    padding: 5px 14px;
-    border-radius: 16px;
-    font-weight: 500;
-    transition: background .2s;
+    font-weight: 600;
+    color: var(--teal);
+    background: var(--teal-soft);
+    padding: 5px 13px;
+    border-radius: 999px;
   }
 
   /* ===== Research ===== */
-  .research-card {
-    background: var(--highlight-bg);
-    border-left: 2px solid var(--text-dim);
-    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-    padding: 24px 28px;
+  .paper-header {
+    margin-bottom: 16px;
   }
-  .research-card .paper-title {
-    font-size: 16px;
-    font-weight: 500;
+  .paper-title {
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 700;
     color: var(--text);
-    margin-bottom: 8px;
-    line-height: 1.5;
+    line-height: 1.45;
+    margin-bottom: 10px;
+    letter-spacing: -0.015em;
   }
-  .research-card .paper-meta {
-    font-size: 14px;
-    color: var(--text-muted);
-    font-weight: 400;
-    margin-bottom: 14px;
+  .paper-meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
   }
-  .research-card .paper-desc {
-    font-size: 15px;
+  .meta-tag-accent {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+  .paper-desc {
+    font-size: 14.8px;
     color: var(--text-secondary);
     line-height: 1.85;
-    margin-bottom: 12px;
+    margin-bottom: 16px;
     text-align: justify;
   }
-  .research-card .paper-work {
-    font-size: 15px;
+  .paper-work-box {
+    background: var(--surface-subtle);
+    border: 1px solid var(--hairline-subtle);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 var(--radius-md) var(--radius-md) 0;
+    padding: 14px 18px;
+    font-size: 14.5px;
     color: var(--text);
-    line-height: 1.85;
+    line-height: 1.8;
     text-align: justify;
   }
-  .research-card .paper-work::before {
-    content: '▎本人工作：';
-    font-weight: 600;
-    color: var(--text);
+  .paper-work-label {
+    font-weight: 700;
+    color: var(--accent);
+    margin-right: 4px;
   }
 
-  /* ===== Internship ===== */
-  .intern-card {
-    margin-bottom: 28px;
-    padding-bottom: 28px;
-    border-bottom: 1px solid var(--border-light);
+  /* ===== Internship Timeline ===== */
+  .intern-list {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
   }
-  .intern-card:last-child {
-    margin-bottom: 0;
-    padding-bottom: 0;
-    border-bottom: none;
+  .intern-item {
+    position: relative;
+    padding: 22px 24px;
+    border-radius: var(--radius-lg);
+    background: var(--surface-subtle);
+    border: 1px solid var(--hairline-subtle);
+    transition: border-color 0.2s ease, transform 0.2s ease;
+  }
+  .intern-item:hover {
+    border-color: var(--accent-border);
+    transform: translateY(-1px);
   }
   .intern-header {
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
     flex-wrap: wrap;
-    gap: 6px;
-    margin-bottom: 4px;
+    gap: 10px;
+    margin-bottom: 12px;
   }
-  .intern-header .company {
+  .intern-company {
+    font-family: var(--font-display);
     font-size: 17px;
-    font-weight: 500;
+    font-weight: 700;
     color: var(--text);
   }
-  .intern-header .role {
-    font-size: 14px;
+  .intern-sub {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 4px;
+    font-size: 13.5px;
     color: var(--text-muted);
-    font-weight: 400;
   }
-  .intern-header .date {
-    font-size: 13px;
-    color: var(--text-dim);
-    white-space: nowrap;
-  }
-  .intern-org {
-    font-size: 13px;
-    color: var(--text-dim);
-    margin-bottom: 12px;
+  .intern-role {
+    color: var(--accent);
+    font-weight: 600;
   }
   .tech-tags {
     display: flex;
     flex-wrap: wrap;
-    gap: 6px;
+    gap: 7px;
     margin-bottom: 14px;
   }
   .tech-tag {
-    font-size: 13px;
-    background: var(--tag-bg);
-    color: var(--tag-text);
-    padding: 4px 12px;
-    border-radius: 4px;
     font-family: var(--font-mono);
+    font-size: 12.5px;
     font-weight: 500;
-    letter-spacing: -0.01em;
-    transition: background .2s;
+    background: var(--glass-bg-strong);
+    color: var(--tag-text);
+    border: 1px solid var(--hairline);
+    padding: 3px 10px;
+    border-radius: 7px;
   }
   .intern-work {
-    font-size: 15px;
+    font-size: 14.5px;
     color: var(--text-secondary);
     line-height: 1.85;
-    padding-left: 16px;
-    border-left: 1px solid var(--border);
+    text-align: justify;
   }
 
-  /* ===== Honors ===== */
-  .honor-group {
-    margin-bottom: 18px;
+  /* ===== Two-Column Modular Row (Honors + Skills) ===== */
+  .dual-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    gap: 22px;
+    align-items: stretch;
   }
-  .honor-group:last-child { margin-bottom: 0; }
-  .honor-group .group-label {
-    font-size: 14px;
-    font-weight: 500;
-    color: var(--text);
+
+  /* Honors */
+  .honor-group {
+    margin-bottom: 20px;
+  }
+  .honor-group:last-child {
+    margin-bottom: 0;
+  }
+  .group-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
     margin-bottom: 10px;
   }
   .honor-list {
@@ -359,354 +740,726 @@
     gap: 8px;
   }
   .honor-list li {
-    font-size: 14px;
+    font-size: 13.5px;
+    font-weight: 500;
     color: var(--text-secondary);
-    padding: 5px 14px;
-    background: var(--tag-bg);
-    border-radius: 6px;
+    background: var(--surface-subtle);
+    border: 1px solid var(--hairline-subtle);
+    padding: 7px 13px;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
   }
   .honor-list li.highlight {
-    background: var(--highlight-bg);
-    border: 1px solid var(--highlight-border);
-    color: var(--highlight-text);
-    font-weight: 500;
+    background: var(--amber-soft);
+    border-color: var(--amber-border);
+    color: var(--amber);
+    font-weight: 600;
   }
 
-  /* ===== Skills ===== */
+  /* Skills */
   .skill-list {
     list-style: none;
-    max-width: 880px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
   }
   .skill-list li {
-    font-size: 15px;
+    font-size: 14.2px;
     color: var(--text-secondary);
-    padding: 5px 0;
-    border-bottom: 1px solid var(--border-light);
+    background: var(--surface-subtle);
+    border: 1px solid var(--hairline-subtle);
+    border-radius: var(--radius-md);
+    padding: 12px 15px;
     display: flex;
     align-items: flex-start;
-    gap: 6px;
-    line-height: 1.6;
+    gap: 10px;
+    line-height: 1.65;
   }
-  .skill-list li:last-child { border-bottom: none; }
-  .skill-list li::before {
-    content: '▹';
-    color: var(--text-dim);
-    font-weight: 400;
+  .skill-bullet {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
     flex-shrink: 0;
-    margin-top: 1px;
+    margin-top: 8px;
+  }
+  .skill-list b {
+    color: var(--text);
+    font-weight: 600;
   }
 
   /* ===== Footer ===== */
   .footer {
     text-align: center;
     font-size: 13px;
-    color: var(--text-dim);
-    padding: 24px 0 0;
-    line-height: 2.2;
+    color: var(--text-muted);
+    padding: 12px 0 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
   }
-  .footer a {
+  .back-top {
     color: var(--text-muted);
     text-decoration: none;
-    transition: color .2s;
-  }
-  .footer a:hover {
-    color: var(--text);
-  }
-
-  /* ===== Footer Controls Row ===== */
-  .footer-controls {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 16px;
-    margin-top: 14px;
-    flex-wrap: wrap;
-  }
-
-  /* ===== Theme Toggle ===== */
-  .theme-toggle {
+    font-weight: 500;
     display: inline-flex;
-    background: var(--tag-bg);
-    border: 1px solid var(--border);
-    border-radius: 24px;
-    padding: 3px;
-    gap: 2px;
+    align-items: center;
+    gap: 5px;
+    transition: color 0.2s;
   }
-  .theme-btn {
-    width: 34px; height: 34px;
+  .back-top:hover {
+    color: var(--accent);
+  }
+
+  /* ===== Copy Toast ===== */
+  .toast {
+    position: fixed;
+    bottom: 28px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--text);
+    color: var(--bg);
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 13.5px;
+    font-weight: 600;
+    box-shadow: var(--shadow-lg);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.22s ease, transform 0.22s ease;
+    z-index: 999;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  /* ===== Fixed Vinyl Record Music Player ===== */
+  .vinyl-player {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    z-index: 120;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 7px 14px 7px 8px;
+    border-radius: 999px;
+    background: var(--glass-bg-strong);
+    backdrop-filter: blur(22px) saturate(160%);
+    -webkit-backdrop-filter: blur(22px) saturate(160%);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--shadow-lg);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.3s ease;
+  }
+  .vinyl-player:hover {
+    transform: translateY(-2px);
+  }
+  .vinyl-toggle {
+    position: relative;
+    width: 46px;
+    height: 46px;
     border-radius: 50%;
     border: none;
+    padding: 0;
     background: transparent;
     cursor: pointer;
+    flex-shrink: 0;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 15px;
-    color: var(--text-muted);
-    transition: all .2s;
-    line-height: 1;
   }
-  .theme-btn:hover { color: var(--text); }
-  .theme-btn.active {
+  .vinyl-disc {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background:
+      radial-gradient(circle at center, #0f172a 0 18%, transparent 18.5%),
+      repeating-radial-gradient(circle at center, #111827 0px, #111827 2px, #1f2937 2.5px, #111827 4px);
+    padding: 9px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28), inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+    animation: vinylSpin 10s linear infinite;
+    animation-play-state: paused;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+  .vinyl-player.playing .vinyl-disc {
+    animation-play-state: running;
+  }
+  .vinyl-cover {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+    border: 1.5px solid rgba(255, 255, 255, 0.22);
+  }
+  .vinyl-spindle {
+    position: absolute;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
     background: var(--bg);
-    color: var(--text);
-    box-shadow: 0 1px 3px rgba(0,0,0,.08);
+    border: 1.5px solid rgba(15, 23, 42, 0.65);
+    pointer-events: none;
   }
-  [data-theme="dark"] .theme-btn.active {
-    box-shadow: 0 1px 3px rgba(0,0,0,.4);
+  @keyframes vinylSpin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
   }
-
-  /* ===== Language Toggle ===== */
-  .lang-toggle {
-    display: inline-flex;
-    background: var(--tag-bg);
-    border: 1px solid var(--border);
-    border-radius: 24px;
-    padding: 3px;
-    gap: 2px;
+  .vinyl-meta {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.25;
+    min-width: 68px;
   }
-  .lang-btn {
-    height: 34px;
-    padding: 0 14px;
-    border-radius: 21px;
-    border: none;
-    background: transparent;
-    cursor: pointer;
+  .vinyl-title {
     font-size: 13px;
-    font-weight: 500;
-    color: var(--text-muted);
-    transition: all .2s;
-    font-family: inherit;
-    letter-spacing: 0.02em;
-  }
-  .lang-btn:hover { color: var(--text); }
-  .lang-btn.active {
-    background: var(--bg);
+    font-weight: 700;
     color: var(--text);
-    box-shadow: 0 1px 3px rgba(0,0,0,.08);
+    display: flex;
+    align-items: center;
+    gap: 6px;
   }
-  [data-theme="dark"] .lang-btn.active {
-    box-shadow: 0 1px 3px rgba(0,0,0,.4);
+  .vinyl-artist {
+    font-size: 11.5px;
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+  .vinyl-eq {
+    display: inline-flex;
+    align-items: flex-end;
+    gap: 2px;
+    height: 10px;
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .vinyl-player.playing .vinyl-eq {
+    opacity: 1;
+  }
+  .vinyl-eq span {
+    width: 2px;
+    background: var(--accent);
+    border-radius: 2px;
+    animation: eqBar 0.8s ease-in-out infinite alternate;
+  }
+  .vinyl-eq span:nth-child(1) { height: 4px; animation-delay: 0s; }
+  .vinyl-eq span:nth-child(2) { height: 9px; animation-delay: 0.2s; }
+  .vinyl-eq span:nth-child(3) { height: 6px; animation-delay: 0.4s; }
+  @keyframes eqBar {
+    from { transform: scaleY(0.35); }
+    to { transform: scaleY(1); }
+  }
+  .vinyl-upload-btn {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 1px solid var(--hairline);
+    background: var(--tag-bg);
+    color: var(--text-muted);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    flex-shrink: 0;
+  }
+  .vinyl-upload-btn:hover {
+    color: var(--accent);
+    border-color: var(--accent-border);
+    background: var(--accent-soft);
   }
 
   /* ===== Responsive ===== */
-  @media (max-width: 768px) {
-    .container { padding: 36px 16px 48px; }
-    .header { padding: 28px 12px 28px; }
-    .header h1 { font-size: 28px; }
-    .section { padding: 28px 22px; }
-    .info-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .edu-header { flex-direction: column; }
-    .intern-header { flex-direction: column; }
-    .avatar { width: 88px; height: 88px; }
-    .tab-nav { gap: 4px 20px; font-size: 15px; }
-    .tab-nav a { font-size: 15px; }
+  @media (max-width: 920px) {
+    .hero-card {
+      grid-template-columns: 1fr;
+      padding: 28px 26px;
+    }
+    .dual-grid {
+      grid-template-columns: 1fr;
+    }
+    .gallery-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .nav-links {
+      display: none;
+    }
   }
-  @media (max-width: 480px) {
-    .info-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 14px; }
-    .info-item { font-size: 14px; }
-    .section-title { font-size: 18px; }
-    .header h1 { font-size: 26px; }
-    .tech-tags { gap: 4px; }
-    .tech-tag { font-size: 12px; padding: 3px 9px; }
-    .section { padding: 22px 16px; }
-    .tab-nav { gap: 2px 14px; }
-    .tab-nav a { font-size: 14px; }
+  @media (max-width: 600px) {
+    .navbar-wrap {
+      top: 10px;
+      padding: 0 12px;
+    }
+    .navbar {
+      padding: 0 12px 0 14px;
+      height: 54px;
+    }
+    .icon-pill-btn .btn-text {
+      display: none;
+    }
+    .container {
+      padding: 4px 12px 92px;
+      gap: 16px;
+    }
+    .glass-card {
+      padding: 22px 18px;
+      border-radius: 20px;
+    }
+    .gallery-grid {
+      grid-template-columns: 1fr;
+    }
+    .hero-identity {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 14px;
+    }
+    .avatar {
+      width: 78px;
+      height: 78px;
+      border-radius: 22px;
+    }
+    .hero-name {
+      font-size: 26px;
+    }
+    .intern-item {
+      padding: 16px;
+    }
+    .footer {
+      justify-content: center;
+      text-align: center;
+    }
+    .vinyl-player {
+      right: 14px;
+      bottom: 14px;
+      padding: 6px 12px 6px 6px;
+    }
+  }
+
+  /* ===== Print / Export PDF Styles ===== */
+  @media print {
+    @page {
+      margin: 12mm 14mm;
+      size: A4;
+    }
+    body {
+      background: #ffffff !important;
+      color: #1e293b !important;
+      font-size: 12.5px;
+      line-height: 1.55;
+    }
+    .ambient-bg,
+    .navbar-wrap,
+    .toast,
+    .copy-icon,
+    .back-top,
+    .vinyl-player,
+    .lightbox {
+      display: none !important;
+    }
+    .container {
+      max-width: 100%;
+      padding: 0;
+      gap: 12px;
+    }
+    .glass-card {
+      background: #ffffff !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      border: 1px solid #e2e8f0 !important;
+      box-shadow: none !important;
+      border-radius: 10px !important;
+      padding: 16px 20px !important;
+      break-inside: avoid;
+    }
+    .hero-card {
+      grid-template-columns: 1.5fr 1fr !important;
+      gap: 16px !important;
+    }
+    .avatar {
+      width: 72px !important;
+      height: 72px !important;
+      box-shadow: none !important;
+    }
+    .hero-name {
+      font-size: 22px !important;
+      color: #0f172a !important;
+    }
+    .stat-tile,
+    .intern-item,
+    .paper-work-box,
+    .course-pill,
+    .honor-list li,
+    .skill-list li,
+    .meta-pill,
+    .contact-chip {
+      background: #f8fafc !important;
+      border: 1px solid #e2e8f0 !important;
+      color: #1e293b !important;
+      box-shadow: none !important;
+    }
+    .dual-grid {
+      grid-template-columns: 1fr 1fr !important;
+      gap: 12px !important;
+    }
+    .section-head {
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+    }
+    .section-title {
+      font-size: 15px !important;
+      color: #0f172a !important;
+    }
+    .section-icon {
+      display: none !important;
+    }
+    .footer {
+      margin-top: 6px;
+      font-size: 11px;
+      justify-content: center;
+    }
   }
 </style>
 </head>
 <body>
 
-<div class="container">
+<div class="ambient-bg" aria-hidden="true">
+  <div class="ambient-blob blob-1"></div>
+  <div class="ambient-blob blob-2"></div>
+  <div class="ambient-blob blob-3"></div>
+</div>
 
-  <!-- ====== 头部 ====== -->
-  <header class="header">
-    <img class="avatar" src="ljj.jpg" alt="李嘉杰">
-    <h1 data-i18n="name">李 嘉 杰</h1>
-    <p class="subtitle"><strong>长沙理工大学</strong> · 计算机学院 · <span data-i18n="major">软件工程</span></p>
-    <p class="subtitle" style="font-size:15px;margin-top:4px;" data-i18n="grade">2023级本科生 · 2027届应届生</p>
+<!-- ====== Sticky Glass Navbar ====== -->
+<div class="navbar-wrap">
+  <header class="navbar">
+    <a class="nav-brand" href="#top">
+      <img class="nav-brand-dot" src="ljj.jpg" alt="李嘉杰">
+      <span data-i18n="brand_name">李嘉杰</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Section Navigation">
+      <a href="#education" data-i18n="tab_edu">教育经历</a>
+      <a href="#research" data-i18n="tab_research">科研论文</a>
+      <a href="#internship" data-i18n="tab_intern">实习经历</a>
+      <a href="#honors" data-i18n="tab_honors">荣誉奖项</a>
+      <a href="#skills" data-i18n="tab_skills">技能清单</a>
+    </nav>
+
+    <div class="nav-controls">
+      <button class="icon-pill-btn" id="print-btn" type="button" title="导出 PDF / 打印简历" aria-label="导出 PDF / 打印简历">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/></svg>
+        <span class="btn-text" data-i18n="export_pdf">导出 PDF</span>
+      </button>
+
+      <div class="segmented-toggle" role="group" aria-label="Language Switcher">
+        <button class="seg-btn active" data-lang="zh" type="button">中</button>
+        <button class="seg-btn" data-lang="en" type="button">EN</button>
+      </div>
+
+      <div class="segmented-toggle" role="group" aria-label="Theme Switcher">
+        <button class="seg-btn active" data-theme-btn="light" type="button" title="浅色模式" aria-label="浅色模式">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+        <button class="seg-btn" data-theme-btn="system" type="button" title="跟随系统" aria-label="跟随系统">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>
+        </button>
+        <button class="seg-btn" data-theme-btn="dark" type="button" title="深色模式" aria-label="深色模式">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+        </button>
+      </div>
+    </div>
   </header>
+</div>
 
-  <!-- ====== Tab 导航 ====== -->
-  <nav class="tab-nav">
-    <a href="#info" data-i18n="tab_info">基本信息</a>
-    <a href="#education" data-i18n="tab_edu">教育经历</a>
-    <a href="#research" data-i18n="tab_research">科研论文</a>
-    <a href="#internship" data-i18n="tab_intern">实习经历</a>
-    <a href="#honors" data-i18n="tab_honors">荣誉奖项</a>
-    <a href="#skills" data-i18n="tab_skills">技能清单</a>
-  </nav>
+<main class="container" id="top">
 
-  <!-- ====== 基本信息 ====== -->
-  <section class="section" id="info">
-    <h2 class="section-title" data-i18n="info_title">基本信息</h2>
-    <div class="info-grid">
-      <div class="info-item"><span class="label" data-i18n="gender_label">性别</span><span class="value" data-i18n="gender">男</span></div>
-      <div class="info-item"><span class="label" data-i18n="age_label">年龄</span><span class="value" data-i18n="age">21 岁</span></div>
-      <div class="info-item"><span class="label" data-i18n="ethnicity_label">民族</span><span class="value" data-i18n="ethnicity">汉族</span></div>
-      <div class="info-item"><span class="label" data-i18n="political_label">政治面貌</span><span class="value" data-i18n="political">共产党员</span></div>
-      <div class="info-item"><span class="label" data-i18n="phone_label">电话</span><span class="value">15200941479</span></div>
-      <div class="info-item"><span class="label" data-i18n="wechat_label">微信</span><span class="value">15200941479</span></div>
-      <div class="info-item"><span class="label" data-i18n="email_label">邮箱</span><span class="value">202308130108@csust.edu.cn</span></div>
-      <div class="info-item"><span class="label" data-i18n="hometown_label">籍贯</span><span class="value" data-i18n="hometown">湖南娄底</span></div>
-      <div class="info-item" style="grid-column: span 2;"><span class="label" data-i18n="location_label">现居地</span><span class="value" data-i18n="location">湖南长沙</span></div>
+  <!-- ====== Hero Profile Card (Integrates Basic Info + Key Metrics) ====== -->
+  <section class="glass-card hero-card" id="info">
+    <div class="hero-main">
+      <div class="hero-identity">
+        <div class="avatar-wrap">
+          <img class="avatar" src="ljj.jpg" alt="李嘉杰">
+        </div>
+        <div>
+          <h1 class="hero-name" data-i18n="name">李 嘉 杰</h1>
+          <p class="hero-role" data-i18n="hero_role"><strong>长沙理工大学</strong> · 计算机学院 · 软件工程</p>
+          <p class="hero-sub" data-i18n="grade">2023级本科生 · 2027届应届生</p>
+        </div>
+      </div>
+
+      <!-- Compact Profile Meta Pills -->
+      <div class="meta-pills">
+        <span class="meta-pill" data-i18n="meta_gender_age">男 · 21 岁</span>
+        <span class="meta-pill" data-i18n="meta_ethnicity">汉族</span>
+        <span class="meta-pill" data-i18n="meta_political">共产党员</span>
+        <span class="meta-pill">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span data-i18n="meta_locations">籍贯湖南娄底 · 现居湖南长沙</span>
+        </span>
+      </div>
+
+      <!-- One-Click Copy Contacts -->
+      <div class="contact-row">
+        <button class="contact-chip" type="button" data-copy="202308130108@csust.edu.cn" data-copy-label-key="email_label">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          <span>202308130108@csust.edu.cn</span>
+          <svg class="copy-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+        </button>
+
+        <button class="contact-chip" type="button" data-copy="15200941479" data-copy-label-key="phone_label">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <span class="chip-label" data-i18n="phone_wechat_label">电话/微信</span>
+          <span>15200941479</span>
+          <svg class="copy-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Hero Key Academic Stats -->
+    <div class="hero-stats">
+      <div class="stat-tile">
+        <div class="stat-label">GPA</div>
+        <div class="stat-value">3.75<span>/ 4.0</span></div>
+      </div>
+      <div class="stat-tile">
+        <div class="stat-label" data-i18n="edu_avg">加权平均分</div>
+        <div class="stat-value">89.0</div>
+      </div>
+      <div class="stat-tile span-2">
+        <div>
+          <div class="stat-label" data-i18n="edu_rank">专业排名</div>
+          <div class="stat-value">2<span>/ 163</span></div>
+        </div>
+        <span class="stat-badge" data-i18n="edu_rank_pct">前 1.2%</span>
+      </div>
     </div>
   </section>
 
   <!-- ====== 教育经历 ====== -->
-  <section class="section" id="education">
-    <h2 class="section-title" data-i18n="edu_title">教育经历</h2>
-    <div class="edu-header">
-      <div class="school" data-i18n="edu_school">长沙理工大学 · 计算机学院 · 软件工程</div>
-      <div class="date" data-i18n="edu_date">2023.09 – 2027.06</div>
+  <section class="glass-card" id="education">
+    <div class="section-head">
+      <div class="section-title-group">
+        <div class="section-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+        </div>
+        <h2 class="section-title" data-i18n="edu_title">教育经历</h2>
+      </div>
+      <span class="date-pill" data-i18n="edu_date">2023.09 – 2027.06</span>
     </div>
-    <div class="edu-metrics">
-      <span class="metric"><span data-i18n="edu_avg">加权平均分</span> <strong>89.0</strong></span>
-      <span class="metric">GPA <strong>3.75</strong> / 4.0</span>
-      <span class="metric"><span data-i18n="edu_rank">专业排名</span> <strong>2</strong> / 163（<strong data-i18n="edu_rank_pct">前 1.2%</strong>）</span>
+
+    <div class="edu-top">
+      <div class="edu-school" data-i18n="edu_school">长沙理工大学 · 计算机学院 · 软件工程</div>
     </div>
-    <div class="courses">
-      <b data-i18n="edu_courses_label">主修课程：</b>
-      Python 程序设计 <span class="course-highlight">100</span>
-      &nbsp;<span data-i18n="course_linear">线性代数</span> <span class="course-highlight">100</span>
-      &nbsp;<span data-i18n="course_physics">大学物理</span> <span class="course-highlight">99</span>
-      &nbsp;<span data-i18n="course_discrete">离散结构</span> <span class="course-highlight">98</span>
-      &nbsp;<span data-i18n="course_mobile">移动开发技术</span> <span class="course-highlight">98</span>
+
+    <div class="course-grid">
+      <div class="course-pill"><span data-i18n="course_python">Python 程序设计</span><span class="course-score">100</span></div>
+      <div class="course-pill"><span data-i18n="course_linear">线性代数</span><span class="course-score">100</span></div>
+      <div class="course-pill"><span data-i18n="course_physics">大学物理</span><span class="course-score">99</span></div>
+      <div class="course-pill"><span data-i18n="course_discrete">离散结构</span><span class="course-score">98</span></div>
+      <div class="course-pill"><span data-i18n="course_mobile">移动开发技术</span><span class="course-score">98</span></div>
     </div>
+
     <div class="lang-badges">
-      <span class="lang-badge">CET-4 510</span>
-      <span class="lang-badge">CET-6 509</span>
+      <span class="lang-badge">CET-4 · 510</span>
+      <span class="lang-badge">CET-6 · 509</span>
     </div>
   </section>
 
   <!-- ====== 科研论文经历 ====== -->
-  <section class="section" id="research">
-    <h2 class="section-title" data-i18n="research_title">科研论文经历</h2>
-    <div class="research-card">
+  <section class="glass-card" id="research">
+    <div class="section-head">
+      <div class="section-title-group">
+        <div class="section-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+        </div>
+        <h2 class="section-title" data-i18n="research_title">科研论文经历</h2>
+      </div>
+      <span class="date-pill" data-i18n="paper_date">2026.03 – 至今</span>
+    </div>
+
+    <div class="paper-header">
       <div class="paper-title">
         CrackDINO: A DINOv3-based Hybrid Framework for Fine-Grained Crack Segmentation
       </div>
-      <div class="paper-meta" data-i18n="paper_meta">2026.03 – 至今 · 第一作者 · ICIC 2026 在投</div>
-      <div class="paper-desc" data-i18n="paper_desc">
-        针对路面细裂缝样本稀缺、对比度低、细小裂纹易漏检断裂的问题，提出 CrackDINO 混合分割框架：以自监督预训练大模型 DINOv3 作为特征编码器提取全局语义；自研 RGMFP 补充浅层细节、CAS 增强弱裂缝特征、CHMD 渐进解码重构轮廓，三重模块联合优化 U-Net 分割头，融合 Transformer 全局语义与 CNN 局部细节。在公开裂缝数据集上较基线模型 mIoU 提升明显，整体性能优于多款主流分割算法。
+      <div class="paper-meta-row">
+        <span class="meta-tag-accent" data-i18n="paper_author">第一作者</span>
+        <span class="meta-tag-accent" data-i18n="paper_venue">ICIC 2026 在投</span>
       </div>
-      <div class="paper-work" data-i18n="paper_work">
-        独立完成数据集标注预处理、模型 PyTorch 代码搭建；复现 DINOv2、SAM3、U-Net 等主流算法做横向对比，设计多组消融实验验证自研模块有效性，完成实验可视化、论文全文撰写及 ICIC 2026 投稿全流程。
-      </div>
+    </div>
+
+    <p class="paper-desc" data-i18n="paper_desc">
+      针对路面细裂缝样本稀缺、对比度低、细小裂纹易漏检断裂的问题，提出 CrackDINO 混合分割框架：以自监督预训练大模型 DINOv3 作为特征编码器提取全局语义；自研 RGMFP 补充浅层细节、CAS 增强弱裂缝特征、CHMD 渐进解码重构轮廓，三重模块联合优化 U-Net 分割头，融合 Transformer 全局语义与 CNN 局部细节。在公开裂缝数据集上较基线模型 mIoU 提升明显，整体性能优于多款主流分割算法。
+    </p>
+
+    <div class="paper-work-box">
+      <span class="paper-work-label" data-i18n="paper_work_prefix">本人工作：</span>
+      <span data-i18n="paper_work">独立完成数据集标注预处理、模型 PyTorch 代码搭建；复现 DINOv2、SAM3、U-Net 等主流算法做横向对比，设计多组消融实验验证自研模块有效性，完成实验可视化、论文全文撰写及 ICIC 2026 投稿全流程。</span>
     </div>
   </section>
 
   <!-- ====== 实习经历 ====== -->
-  <section class="section" id="internship">
-    <h2 class="section-title" data-i18n="intern_title">实习经历</h2>
-
-    <!-- 金蝶 -->
-    <div class="intern-card">
-      <div class="intern-header">
-        <div>
-          <div class="company" data-i18n="intern1_company">金蝶软件（中国）有限公司</div>
-          <div class="role" data-i18n="intern1_role">管易研发部门 · 前端实习生</div>
+  <section class="glass-card" id="internship">
+    <div class="section-head">
+      <div class="section-title-group">
+        <div class="section-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="7" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
         </div>
-        <div class="date">2026.01 – 2026.03</div>
-      </div>
-      <div class="intern-org" data-i18n="intern1_org">公司规模 1000–9999 人</div>
-      <div class="tech-tags">
-        <span class="tech-tag">React</span>
-        <span class="tech-tag">TypeScript</span>
-        <span class="tech-tag">Ant Design</span>
-        <span class="tech-tag">Less</span>
-        <span class="tech-tag">Webpack</span>
-        <span class="tech-tag">Zustand</span>
-      </div>
-      <div class="intern-work" data-i18n="intern1_work">
-        参与千牛平台易工单 ERP 插件开发,依托 JSON Schema 搭建低代码表单渲染能力，封装通用 Hook 与全局状态管理方案，落地快捷录入、数据联动等业务功能，通过组件与状态优化精简重复代码、提升工单处理效率。
+        <h2 class="section-title" data-i18n="intern_title">实习经历</h2>
       </div>
     </div>
 
-    <!-- 聚恒 -->
-    <div class="intern-card">
-      <div class="intern-header">
-        <div>
-          <div class="company" data-i18n="intern2_company">湖南聚恒科技有限公司</div>
-          <div class="role" data-i18n="intern2_role">前端实习生</div>
+    <div class="intern-list">
+      <!-- 金蝶 -->
+      <article class="intern-item">
+        <div class="intern-header">
+          <div>
+            <div class="intern-company" data-i18n="intern1_company">金蝶软件（中国）有限公司</div>
+            <div class="intern-sub">
+              <span class="intern-role" data-i18n="intern1_role">管易研发部门 · 前端实习生</span>
+              <span>·</span>
+              <span data-i18n="intern1_org">公司规模 1000–9999 人</span>
+            </div>
+          </div>
+          <span class="date-pill">2026.01 – 2026.03</span>
         </div>
-        <div class="date">2025.06 – 2025.09</div>
-      </div>
-      <div class="intern-org" data-i18n="intern2_org">公司规模 1000–9999 人</div>
-      <div class="tech-tags">
-        <span class="tech-tag">Vue</span>
-        <span class="tech-tag">JavaScript</span>
-        <span class="tech-tag">UniApp</span>
-        <span class="tech-tag">Pinia</span>
-        <span class="tech-tag">Vite</span>
-        <span class="tech-tag">ECharts</span>
-        <span class="tech-tag">Uview-plus</span>
-      </div>
-      <div class="intern-work" data-i18n="intern2_work">
-        参与广告主后台、辅警招考 UniApp 项目开发，基于 RBAC 搭建多角色权限管控体系，二次封装通用表单组件完成复杂广告配置业务；通过分包构建、代码压缩、虚拟列表等方案优化包体积与大数据列表渲染性能，运用设计模式封装 ECharts 可视化组件，实现多端业务高效落地。
-      </div>
+        <div class="tech-tags">
+          <span class="tech-tag">React</span>
+          <span class="tech-tag">TypeScript</span>
+          <span class="tech-tag">Ant Design</span>
+          <span class="tech-tag">Less</span>
+          <span class="tech-tag">Webpack</span>
+          <span class="tech-tag">Zustand</span>
+        </div>
+        <p class="intern-work" data-i18n="intern1_work">
+          参与千牛平台易工单 ERP 插件开发，依托 JSON Schema 搭建低代码表单渲染能力，封装通用 Hook 与全局状态管理方案，落地快捷录入、数据联动等业务功能，通过组件与状态优化精简重复代码、提升工单处理效率。
+        </p>
+      </article>
+
+      <!-- 聚恒 -->
+      <article class="intern-item">
+        <div class="intern-header">
+          <div>
+            <div class="intern-company" data-i18n="intern2_company">湖南聚恒科技有限公司</div>
+            <div class="intern-sub">
+              <span class="intern-role" data-i18n="intern2_role">前端实习生</span>
+              <span>·</span>
+              <span data-i18n="intern2_org">公司规模 1000–9999 人</span>
+            </div>
+          </div>
+          <span class="date-pill">2025.06 – 2025.09</span>
+        </div>
+        <div class="tech-tags">
+          <span class="tech-tag">Vue</span>
+          <span class="tech-tag">JavaScript</span>
+          <span class="tech-tag">UniApp</span>
+          <span class="tech-tag">Pinia</span>
+          <span class="tech-tag">Vite</span>
+          <span class="tech-tag">ECharts</span>
+          <span class="tech-tag">Uview-plus</span>
+        </div>
+        <p class="intern-work" data-i18n="intern2_work">
+          参与广告主后台、辅警招考 UniApp 项目开发，基于 RBAC 搭建多角色权限管控体系，二次封装通用表单组件完成复杂广告配置业务；通过分包构建、代码压缩、虚拟列表等方案优化包体积与大数据列表渲染性能，运用设计模式封装 ECharts 可视化组件，实现多端业务高效落地。
+        </p>
+      </article>
     </div>
   </section>
 
-  <!-- ====== 荣誉奖项 ====== -->
-  <section class="section" id="honors">
-    <h2 class="section-title" data-i18n="honors_title">荣誉奖项</h2>
+  <!-- ====== 荣誉奖项 + 技能清单 双栏模块 ====== -->
+  <div class="dual-grid">
+    <!-- 荣誉奖项 -->
+    <section class="glass-card" id="honors">
+      <div class="section-head">
+        <div class="section-title-group">
+          <div class="section-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+          </div>
+          <h2 class="section-title" data-i18n="honors_title">荣誉奖项</h2>
+        </div>
+      </div>
 
-    <div class="honor-group">
-      <div class="group-label" data-i18n="honors_competition">竞赛获奖</div>
-      <ul class="honor-list">
-        <li class="highlight" data-i18n="honor_ccf">CCF 开源创新大赛 · 国家级一等奖</li>
-        <li data-i18n="honor_lanqiao">蓝桥杯 · 省级二等奖</li>
-        <li data-i18n="honor_service">服务外包创新大赛 · 省级三等奖</li>
+      <div class="honor-group">
+        <div class="group-label" data-i18n="honors_competition">竞赛获奖</div>
+        <ul class="honor-list">
+          <li class="highlight" data-i18n="honor_ccf">CCF 开源创新大赛 · 国家级一等奖</li>
+          <li data-i18n="honor_lanqiao">蓝桥杯 · 省级二等奖</li>
+          <li data-i18n="honor_service">服务外包创新大赛 · 省级三等奖</li>
+        </ul>
+      </div>
+
+      <div class="honor-group">
+        <div class="group-label" data-i18n="honors_scholarship">奖学金及表彰</div>
+        <ul class="honor-list">
+          <li data-i18n="honor_first_prize">一等奖学金</li>
+          <li data-i18n="honor_sanhao">三好学生</li>
+          <li data-i18n="honor_cadre">优秀班干部</li>
+          <li data-i18n="honor_member">优秀团员</li>
+          <li data-i18n="honor_innovation">科技创新先进个人</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 技能清单 -->
+    <section class="glass-card" id="skills">
+      <div class="section-head">
+        <div class="section-title-group">
+          <div class="section-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          </div>
+          <h2 class="section-title" data-i18n="skills_title">技能清单</h2>
+        </div>
+      </div>
+
+      <ul class="skill-list">
+        <li><span class="skill-bullet"></span><span data-i18n="skill_1">熟悉 <b>Python</b>、<b>TypeScript</b>、<b>C/C++</b>，掌握面向对象与常用设计模式</span></li>
+        <li><span class="skill-bullet"></span><span data-i18n="skill_2">熟悉 <b>PyTorch</b> 与 <b>OpenCV</b>，精通深度学习模型构建、训练及计算机视觉任务</span></li>
+        <li><span class="skill-bullet"></span><span data-i18n="skill_3">熟练运用 <b>Claude Skills</b>、<b>Prompt Engineering</b> 及 <b>MCP</b> 等 AI 工具，辅助代码生成、调试与开发提效</span></li>
+        <li><span class="skill-bullet"></span><span data-i18n="skill_4">熟悉 <b>Git</b>、<b>Linux</b>、<b>Docker</b> 基础使用，<b>LaTeX</b> 论文排版，<b>Visio</b>、<b>PPT</b> 架构绘图，英文六级可顺畅阅读顶会论文</span></li>
       </ul>
-    </div>
-
-    <div class="honor-group">
-      <div class="group-label" data-i18n="honors_scholarship">奖学金及表彰</div>
-      <ul class="honor-list">
-        <li data-i18n="honor_first_prize">一等奖学金</li>
-        <li data-i18n="honor_sanhao">三好学生</li>
-        <li data-i18n="honor_cadre">优秀班干部</li>
-        <li data-i18n="honor_member">优秀团员</li>
-        <li data-i18n="honor_innovation">科技创新先进个人</li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- ====== 技能清单 ====== -->
-  <section class="section" id="skills">
-    <h2 class="section-title" data-i18n="skills_title">技能清单</h2>
-    <ul class="skill-list">
-      <li data-i18n="skill_1">熟悉 <b>Python</b>、<b>TypeScript</b>、<b>C/C++</b>，掌握面向对象与常用设计模式</li>
-      <li data-i18n="skill_2">熟悉 <b>PyTorch</b> 与 <b>OpenCV</b>，精通深度学习模型构建、训练及计算机视觉任务</li>
-      <li data-i18n="skill_3">熟练运用 <b>Claude Skills</b>、<b>Prompt Engineering</b> 及 <b>MCP</b> 等 AI 工具，辅助代码生成、调试与开发提效</li>
-      <li data-i18n="skill_4">熟悉 <b>Git</b>、<b>Linux</b>、<b>Docker</b> 基础使用，<b>LaTeX</b> 论文排版，<b>Visio</b>、<b>PPT</b> 架构绘图，英文六级可顺畅阅读顶会论文</li>
-    </ul>
-  </section>
+    </section>
+  </div>
 
   <!-- ====== Footer ====== -->
   <footer class="footer">
     <p data-i18n="footer_text">李嘉杰 · 长沙理工大学软件工程 · 202308130108@csust.edu.cn</p>
-    <div class="footer-controls">
-      <div class="lang-toggle">
-        <button class="lang-btn active" data-lang="zh">中</button>
-        <button class="lang-btn" data-lang="en">EN</button>
-      </div>
-      <div class="theme-toggle">
-        <button class="theme-btn active" data-theme-btn="light" title="浅色模式" aria-label="浅色模式">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
-        </button>
-        <button class="theme-btn" data-theme-btn="system" title="跟随系统" aria-label="跟随系统">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>
-        </button>
-        <button class="theme-btn" data-theme-btn="dark" title="深色模式" aria-label="深色模式">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
-        </button>
-      </div>
-    </div>
+    <a class="back-top" href="#top" data-i18n="back_top">返回顶部 ↑</a>
   </footer>
 
+</main>
+
+<!-- ====== Fixed Vinyl Record Music Player (颜人中 · 缓缓) ====== -->
+<div class="vinyl-player" id="vinyl-player">
+  <button class="vinyl-toggle" id="vinyl-toggle" type="button" title="播放 / 暂停《缓缓》" aria-label="播放或暂停背景音乐">
+    <div class="vinyl-disc">
+      <img class="vinyl-cover" src="assets/album-huanhuan.jpg" alt="缓缓 专辑封面">
+      <span class="vinyl-spindle" aria-hidden="true"></span>
+    </div>
+  </button>
+  <div class="vinyl-meta">
+    <div class="vinyl-title">
+      <span data-i18n="bgm_title">缓缓</span>
+      <span class="vinyl-eq" aria-hidden="true"><span></span><span></span><span></span></span>
+    </div>
+    <div class="vinyl-artist" data-i18n="bgm_artist">颜人中</div>
+  </div>
+  <button class="vinyl-upload-btn" id="vinyl-upload-btn" type="button" title="选择本地 MP3 试听" aria-label="选择本地音频文件">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+  </button>
+  <input type="file" id="bgm-file-input" accept="audio/*" hidden>
+  <!-- 将《缓缓》音频文件放到仓库 assets/huanhuan.mp3 即可直接在线播放 -->
+  <audio id="bgm-audio" src="assets/huanhuan.mp3" loop preload="metadata"></audio>
 </div>
+
+<!-- ====== Toast Notification ====== -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 /* ==========================================
@@ -714,28 +1467,34 @@
    ========================================== */
 const i18n = {
   zh: {
-    // Header
+    brand_name: "李嘉杰",
     name: "李 嘉 杰",
-    major: "软件工程",
+    hero_role: "<strong>长沙理工大学</strong> · 计算机学院 · 软件工程",
     grade: "2023级本科生 · 2027届应届生",
-    // Tab nav
-    tab_info: "基本信息",
+    export_pdf: "导出 PDF",
     tab_edu: "教育经历",
     tab_research: "科研论文",
     tab_intern: "实习经历",
     tab_honors: "荣誉奖项",
     tab_skills: "技能清单",
-    // Info
-    info_title: "基本信息",
-    gender_label: "性别", gender: "男",
-    age_label: "年龄", age: "21 岁",
-    ethnicity_label: "民族", ethnicity: "汉族",
-    political_label: "政治面貌", political: "共产党员",
-    phone_label: "电话",
-    wechat_label: "微信",
+    tab_gallery: "生活瞬间",
+    gallery_title: "生活瞬间",
+    gallery_hint: "点击查看大图",
+    gallery_cap_1: "代码与科研日常",
+    gallery_cap_2: "校园日落光影",
+    gallery_cap_3: "暮色与音乐灵感",
+    bgm_title: "缓缓",
+    bgm_artist: "颜人中",
+    bgm_missing: "请将《缓缓》MP3 放入 assets/huanhuan.mp3，或点右侧音符选择本地音频试听",
+    bgm_loaded: "已加载本地音频：",
+    meta_gender_age: "男 · 21 岁",
+    meta_ethnicity: "汉族",
+    meta_political: "共产党员",
+    meta_locations: "籍贯湖南娄底 · 现居湖南长沙",
     email_label: "邮箱",
-    hometown_label: "籍贯", hometown: "湖南娄底",
-    location_label: "现居地", location: "湖南长沙",
+    phone_label: "电话/微信",
+    phone_wechat_label: "电话/微信",
+    copied_prefix: "已复制",
     // Education
     edu_title: "教育经历",
     edu_school: "长沙理工大学 · 计算机学院 · 软件工程",
@@ -743,15 +1502,18 @@ const i18n = {
     edu_avg: "加权平均分",
     edu_rank: "专业排名",
     edu_rank_pct: "前 1.2%",
-    edu_courses_label: "主修课程：",
+    course_python: "Python 程序设计",
     course_linear: "线性代数",
     course_physics: "大学物理",
     course_discrete: "离散结构",
     course_mobile: "移动开发技术",
     // Research
     research_title: "科研论文经历",
-    paper_meta: "2026.03 – 至今 · 第一作者 · ICIC 2026 在投",
+    paper_date: "2026.03 – 至今",
+    paper_author: "第一作者",
+    paper_venue: "ICIC 2026 在投",
     paper_desc: "针对路面细裂缝样本稀缺、对比度低、细小裂纹易漏检断裂的问题，提出 CrackDINO 混合分割框架：以自监督预训练大模型 DINOv3 作为特征编码器提取全局语义；自研 RGMFP 补充浅层细节、CAS 增强弱裂缝特征、CHMD 渐进解码重构轮廓，三重模块联合优化 U-Net 分割头，融合 Transformer 全局语义与 CNN 局部细节。在公开裂缝数据集上较基线模型 mIoU 提升明显，整体性能优于多款主流分割算法。",
+    paper_work_prefix: "本人工作：",
     paper_work: "独立完成数据集标注预处理、模型 PyTorch 代码搭建；复现 DINOv2、SAM3、U-Net 等主流算法做横向对比，设计多组消融实验验证自研模块有效性，完成实验可视化、论文全文撰写及 ICIC 2026 投稿全流程。",
     // Internship
     intern_title: "实习经历",
@@ -783,30 +1545,37 @@ const i18n = {
     skill_4: "熟悉 <b>Git</b>、<b>Linux</b>、<b>Docker</b> 基础使用，<b>LaTeX</b> 论文排版，<b>Visio</b>、<b>PPT</b> 架构绘图，英文六级可顺畅阅读顶会论文",
     // Footer
     footer_text: "李嘉杰 · 长沙理工大学软件工程 · 202308130108@csust.edu.cn",
+    back_top: "返回顶部 ↑",
   },
   en: {
-    // Header
+    brand_name: "Jiajie Li",
     name: "Jiajie Li",
-    major: "Software Engineering",
+    hero_role: "<strong>Changsha University of Science &amp; Technology</strong> · Software Engineering",
     grade: "Class of 2027 · Undergraduate",
-    // Tab nav
-    tab_info: "About",
+    export_pdf: "Export PDF",
     tab_edu: "Education",
     tab_research: "Research",
     tab_intern: "Experience",
     tab_honors: "Honors",
     tab_skills: "Skills",
-    // Info
-    info_title: "About",
-    gender_label: "Gender", gender: "Male",
-    age_label: "Age", age: "21",
-    ethnicity_label: "Ethnicity", ethnicity: "Han Chinese",
-    political_label: "Political Status", political: "CPC Member",
-    phone_label: "Phone",
-    wechat_label: "WeChat",
+    tab_gallery: "Gallery",
+    gallery_title: "Gallery",
+    gallery_hint: "Click to zoom",
+    gallery_cap_1: "Coding & Research Desk",
+    gallery_cap_2: "Campus Golden Hour",
+    gallery_cap_3: "Twilight & Music Mood",
+    bgm_title: "Huanhuan",
+    bgm_artist: "Yan Renzhong",
+    bgm_missing: "Add assets/huanhuan.mp3 to the repo, or click the note icon to load a local MP3",
+    bgm_loaded: "Loaded audio: ",
+    meta_gender_age: "Male · 21",
+    meta_ethnicity: "Han Chinese",
+    meta_political: "CPC Member",
+    meta_locations: "From Loudi · Based in Changsha, Hunan",
     email_label: "Email",
-    hometown_label: "Hometown", hometown: "Loudi, Hunan",
-    location_label: "Location", location: "Changsha, Hunan",
+    phone_label: "Phone / WeChat",
+    phone_wechat_label: "Phone/WeChat",
+    copied_prefix: "Copied",
     // Education
     edu_title: "Education",
     edu_school: "Changsha University of Science & Technology · School of Computer and Communication Engineering · Software Engineering",
@@ -814,15 +1583,18 @@ const i18n = {
     edu_avg: "Weighted Average",
     edu_rank: "Rank",
     edu_rank_pct: "Top 1.2%",
-    edu_courses_label: "Key Courses: ",
+    course_python: "Python Programming",
     course_linear: "Linear Algebra",
     course_physics: "College Physics",
     course_discrete: "Discrete Structures",
     course_mobile: "Mobile Development",
     // Research
     research_title: "Research",
-    paper_meta: "2026.03 – Present · First Author · Under Review at ICIC 2026",
+    paper_date: "2026.03 – Present",
+    paper_author: "First Author",
+    paper_venue: "Under Review at ICIC 2026",
     paper_desc: "Addressing challenges of scarce fine crack samples, low contrast, and missed detections in pavement crack segmentation, we propose CrackDINO — a hybrid segmentation framework. It leverages self-supervised pretrained DINOv3 as a feature encoder for global semantics, complemented by three self-developed modules: RGMFP for shallow detail supplementation, CAS for weak crack feature enhancement, and CHMD for progressive contour reconstruction. These modules jointly optimize a U-Net segmentation head, fusing Transformer global semantics with CNN local details. CrackDINO achieves significant mIoU improvements over baselines on public crack datasets, outperforming several mainstream segmentation algorithms.",
+    paper_work_prefix: "My Contributions: ",
     paper_work: "Independently completed dataset annotation preprocessing and PyTorch model implementation; reproduced DINOv2, SAM3, U-Net, and other mainstream algorithms for horizontal comparison; designed multiple ablation studies to validate the effectiveness of self-developed modules; completed experimental visualization, full paper writing, and ICIC 2026 submission end-to-end.",
     // Internship
     intern_title: "Experience",
@@ -854,16 +1626,19 @@ const i18n = {
     skill_4: "Familiar with <b>Git</b>, <b>Linux</b>, <b>Docker</b> basics, <b>LaTeX</b> typesetting, <b>Visio</b>/<b>PPT</b> architecture diagrams. CET-6 certified — comfortable reading top-tier conference papers",
     // Footer
     footer_text: "Jiajie Li · Software Engineering @ CSUST · 202308130108@csust.edu.cn",
+    back_top: "Back to top ↑",
   }
 };
 
 (function() {
   const html = document.documentElement;
-  const storedLang = localStorage.getItem('lang') || 'zh';
+  let currentLang = localStorage.getItem('lang') || 'zh';
 
   // --- Language Switcher ---
   function setLang(lang) {
+    currentLang = lang;
     localStorage.setItem('lang', lang);
+    html.lang = lang === 'en' ? 'en' : 'zh-CN';
     document.querySelectorAll('[data-lang]').forEach(btn => {
       btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
     });
@@ -878,7 +1653,7 @@ const i18n = {
   document.querySelectorAll('[data-lang]').forEach(btn => {
     btn.addEventListener('click', () => setLang(btn.getAttribute('data-lang')));
   });
-  setLang(storedLang);
+  setLang(currentLang);
 
   // --- Theme Switcher ---
   const themeBtns = document.querySelectorAll('[data-theme-btn]');
@@ -925,22 +1700,107 @@ const i18n = {
     if (getTheme() === 'system') applyTheme('system');
   });
 
-  // --- Tab Nav Active State ---
-  const sections = document.querySelectorAll('.section[id]');
-  const tabLinks = document.querySelectorAll('.tab-nav a');
+  // --- Print / Export PDF ---
+  const printBtn = document.getElementById('print-btn');
+  if (printBtn) {
+    printBtn.addEventListener('click', () => window.print());
+  }
 
-  function updateActiveTab() {
+  // --- One-Click Copy with Toast ---
+  const toast = document.getElementById('toast');
+  let toastTimer = null;
+
+  function showToast(msg) {
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+  }
+
+  document.querySelectorAll('[data-copy]').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const text = btn.getAttribute('data-copy');
+      const labelKey = btn.getAttribute('data-copy-label-key');
+      const label = (i18n[currentLang] && i18n[currentLang][labelKey]) || '';
+      const prefix = (i18n[currentLang] && i18n[currentLang].copied_prefix) || 'Copied';
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast(`${prefix} ${label}: ${text}`);
+      } catch {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast(`${prefix} ${label}: ${text}`);
+      }
+    });
+  });
+
+  // --- Active Nav Link on Scroll ---
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+
+  function updateActiveNav() {
     let currentId = '';
     sections.forEach(sec => {
       const top = sec.getBoundingClientRect().top;
-      if (top < 160) currentId = sec.id;
+      if (top < 150) currentId = sec.id;
     });
-    tabLinks.forEach(a => {
+    navLinks.forEach(a => {
       a.classList.toggle('active', a.getAttribute('href') === '#' + currentId);
     });
   }
 
-  window.addEventListener('scroll', updateActiveTab, { passive: true });
+  window.addEventListener('scroll', updateActiveNav, { passive: true });
+  updateActiveNav();
+
+  // --- Fixed Vinyl Record Music Player ---
+  const vinylPlayer = document.getElementById('vinyl-player');
+  const vinylToggle = document.getElementById('vinyl-toggle');
+  const vinylUploadBtn = document.getElementById('vinyl-upload-btn');
+  const bgmInput = document.getElementById('bgm-file-input');
+  const bgmAudio = document.getElementById('bgm-audio');
+
+  if (vinylToggle && bgmAudio) {
+    vinylToggle.addEventListener('click', async () => {
+      if (bgmAudio.paused) {
+        try {
+          await bgmAudio.play();
+          vinylPlayer.classList.add('playing');
+        } catch {
+          vinylPlayer.classList.remove('playing');
+          const msg = (i18n[currentLang] && i18n[currentLang].bgm_missing) || 'Please add assets/huanhuan.mp3';
+          showToast(msg);
+        }
+      } else {
+        bgmAudio.pause();
+        vinylPlayer.classList.remove('playing');
+      }
+    });
+
+    bgmAudio.addEventListener('ended', () => vinylPlayer.classList.remove('playing'));
+    bgmAudio.addEventListener('pause', () => vinylPlayer.classList.remove('playing'));
+    bgmAudio.addEventListener('play', () => vinylPlayer.classList.add('playing'));
+  }
+
+  if (vinylUploadBtn && bgmInput && bgmAudio) {
+    vinylUploadBtn.addEventListener('click', () => bgmInput.click());
+    bgmInput.addEventListener('change', async (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const url = URL.createObjectURL(file);
+      bgmAudio.src = url;
+      try {
+        await bgmAudio.play();
+        const prefix = (i18n[currentLang] && i18n[currentLang].bgm_loaded) || 'Loaded: ';
+        showToast(`${prefix}${file.name}`);
+      } catch {}
+    });
+  }
 })();
 </script>
 
