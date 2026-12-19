@@ -2398,11 +2398,28 @@ const i18n = {
   const vinylUploadBtn = document.getElementById('vinyl-upload-btn');
   const bgmInput = document.getElementById('bgm-file-input');
   const bgmAudio = document.getElementById('bgm-audio');
+  const LOOP_START = 40;
+  const LOOP_END = 98;
+  let isCustomAudio = false;
+
+  const ensureLoopStart = () => {
+    if (!isCustomAudio && bgmAudio && (bgmAudio.currentTime < LOOP_START || bgmAudio.currentTime >= LOOP_END)) {
+      try { bgmAudio.currentTime = LOOP_START; } catch {}
+    }
+  };
 
   if (vinylToggle && bgmAudio) {
+    bgmAudio.addEventListener('loadedmetadata', ensureLoopStart);
+    bgmAudio.addEventListener('timeupdate', () => {
+      if (!isCustomAudio && bgmAudio.currentTime >= LOOP_END) {
+        bgmAudio.currentTime = LOOP_START;
+      }
+    });
+
     vinylToggle.addEventListener('click', async () => {
       if (bgmAudio.paused) {
         try {
+          ensureLoopStart();
           await bgmAudio.play();
           vinylPlayer.classList.add('playing');
         } catch {
@@ -2422,11 +2439,13 @@ const i18n = {
 
     // Try autoplay immediately; if blocked by browser policy, start on first user interaction
     const startAutoplay = () => {
+      ensureLoopStart();
       bgmAudio.play().then(() => {
         vinylPlayer.classList.add('playing');
       }).catch(() => {
         const unlock = (e) => {
           if (vinylToggle.contains(e.target)) return;
+          ensureLoopStart();
           bgmAudio.play().then(() => {
             vinylPlayer.classList.add('playing');
           }).catch(() => {});
@@ -2445,6 +2464,7 @@ const i18n = {
     bgmInput.addEventListener('change', async (e) => {
       const file = e.target.files && e.target.files[0];
       if (!file) return;
+      isCustomAudio = true;
       const url = URL.createObjectURL(file);
       bgmAudio.src = url;
       try {
