@@ -153,6 +153,44 @@
     background: radial-gradient(circle, var(--blob-3) 0%, transparent 70%);
   }
 
+  /* ===== Top Reading Progress Bar ===== */
+  .reading-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 2.5px;
+    width: 0%;
+    z-index: 260;
+    background: linear-gradient(90deg, var(--accent), var(--teal));
+    transition: width 0.08s linear;
+    pointer-events: none;
+  }
+
+  /* ===== Scroll Reveal Micro-Animation ===== */
+  .reveal-ready {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .reveal-ready.revealed {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal-ready { opacity: 1; transform: none; transition: none; }
+  }
+
+  /* ===== Confetti Easter Egg ===== */
+  .confetti-piece {
+    position: fixed;
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+    pointer-events: none;
+    z-index: 999;
+    will-change: transform, opacity;
+  }
+
   /* ===== Sticky Glass Navbar ===== */
   .navbar-wrap {
     position: sticky;
@@ -1789,6 +1827,8 @@
 </head>
 <body>
 
+<div class="reading-progress" id="reading-progress" aria-hidden="true"></div>
+
 <div class="ambient-bg" aria-hidden="true">
   <div class="ambient-blob blob-1"></div>
   <div class="ambient-blob blob-2"></div>
@@ -2293,7 +2333,7 @@
 
   <!-- ====== Footer ====== -->
   <footer class="footer">
-    <p><span data-i18n="footer_text">李嘉杰 · 长沙理工大学软件工程 · jasonleo1121@gmail.com</span> <span id="last-updated" style="opacity:.75;margin-left:8px;font-family:var(--font-mono);font-size:12px;"></span></p>
+    <p><span data-i18n="footer_text">李嘉杰 · 长沙理工大学软件工程 · jasonleo1121@gmail.com</span> <span id="last-updated" style="opacity:.75;margin-left:8px;font-family:var(--font-mono);font-size:12px;"></span> <span id="live-clock" style="opacity:.8;margin-left:8px;font-family:var(--font-mono);font-size:12px;"></span></p>
     <a class="back-top" href="#top" data-i18n="back_top">返回顶部 ↑</a>
   </footer>
 
@@ -3036,6 +3076,112 @@ const i18n = {
       probe.src = src;
     });
   });
+  // --- 1. Top Reading Progress Bar ---
+  const progressBar = document.getElementById('reading-progress');
+  function updateProgress() {
+    if (!progressBar) return;
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+    progressBar.style.width = pct + '%';
+  }
+  window.addEventListener('scroll', updateProgress, { passive: true });
+  updateProgress();
+
+  // --- 2. Scroll Reveal Micro-Animation ---
+  const revealTargets = document.querySelectorAll('.glass-card:not(.hero-card)');
+  if ('IntersectionObserver' in window && revealTargets.length) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('revealed');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+    revealTargets.forEach(el => {
+      el.classList.add('reveal-ready');
+      io.observe(el);
+    });
+  }
+
+  // --- 3. Tab Visibility Title Easter Egg ---
+  const originalTitle = document.title;
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      document.title = currentLang === 'en' ? '🎵 Come back & finish Huanhuan~' : '🎵 回来听完《缓缓》再走呀~';
+    } else {
+      document.title = originalTitle;
+    }
+  });
+
+  // --- 4. Avatar 3-Click Confetti Easter Egg ---
+  const avatarEl = document.querySelector('.avatar');
+  let avatarClicks = 0;
+  let avatarTimer = null;
+
+  function launchConfetti(x, y) {
+    const colors = ['#0284c7', '#0d9488', '#38bdf8', '#f59e0b', '#fb7185', '#34d399'];
+    for (let i = 0; i < 36; i++) {
+      const p = document.createElement('span');
+      p.className = 'confetti-piece';
+      p.style.left = x + 'px';
+      p.style.top = y + 'px';
+      p.style.background = colors[i % colors.length];
+      document.body.appendChild(p);
+      const angle = (Math.PI * 2 * i) / 36 + (Math.random() - 0.5) * 0.4;
+      const velocity = 80 + Math.random() * 140;
+      const dx = Math.cos(angle) * velocity;
+      const dy = Math.sin(angle) * velocity - 60;
+      const rot = (Math.random() - 0.5) * 720;
+      p.animate([
+        { transform: 'translate(0, 0) rotate(0deg) scale(1)', opacity: 1 },
+        { transform: `translate(${dx}px, ${dy + 140}px) rotate(${rot}deg) scale(0.4)`, opacity: 0 }
+      ], { duration: 950 + Math.random() * 400, easing: 'cubic-bezier(0.2, 0.8, 0.3, 1)' })
+        .onfinish = () => p.remove();
+    }
+  }
+
+  if (avatarEl) {
+    avatarEl.style.cursor = 'pointer';
+    avatarEl.addEventListener('click', (e) => {
+      avatarClicks++;
+      clearTimeout(avatarTimer);
+      avatarTimer = setTimeout(() => { avatarClicks = 0; }, 1400);
+      if (avatarClicks >= 3) {
+        avatarClicks = 0;
+        const rect = avatarEl.getBoundingClientRect();
+        launchConfetti(rect.left + rect.width / 2, rect.top + rect.height / 2);
+        showToast(currentLang === 'en' ? '🎉 Easter Egg unlocked! See you at CSU School of AI!' : '🎉 发现隐藏彩蛋！中南大学人工智能学院见！');
+      }
+    });
+  }
+
+  // --- 5. Live Changsha Time & Greeting ---
+  const liveClockEl = document.getElementById('live-clock');
+  function updateLiveClock() {
+    if (!liveClockEl) return;
+    const now = new Date();
+    const parts = new Intl.DateTimeFormat('en-GB', {
+      timeZone: 'Asia/Shanghai',
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: false
+    }).formatToParts(now);
+    const hh = Number(parts.find(p => p.type === 'hour')?.value || 0);
+    const mm = parts.find(p => p.type === 'minute')?.value || '00';
+    const timeStr = `${String(hh).padStart(2, '0')}:${mm}`;
+    let greetZh = '晚上好', greetEn = 'Good evening';
+    if (hh >= 5 && hh < 11) { greetZh = '早安'; greetEn = 'Good morning'; }
+    else if (hh >= 11 && hh < 14) { greetZh = '中午好'; greetEn = 'Good noon'; }
+    else if (hh >= 14 && hh < 18) { greetZh = '下午好'; greetEn = 'Good afternoon'; }
+    else if (hh >= 23 || hh < 5) { greetZh = '夜深了，注意休息'; greetEn = 'Late night, take care'; }
+    liveClockEl.textContent = currentLang === 'en'
+      ? `· Changsha ${timeStr} · ${greetEn}`
+      : `· 长沙 ${timeStr} · ${greetZh}`;
+  }
+  updateLiveClock();
+  setInterval(updateLiveClock, 30000);
 })();
 </script>
 
