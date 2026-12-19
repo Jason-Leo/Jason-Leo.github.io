@@ -1379,6 +1379,29 @@
     color: var(--amber);
     font-weight: 600;
   }
+  .honor-list li.honor-cert,
+  .honor-list a.honor-cert {
+    cursor: pointer;
+    text-decoration: none;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .honor-list li.honor-cert:hover,
+  .honor-list a.honor-cert:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent-border);
+    box-shadow: var(--shadow-sm);
+  }
+  .honor-list li.highlight.honor-cert:hover,
+  .honor-list a.highlight.honor-cert:hover {
+    border-color: var(--amber);
+  }
+  .cert-badge-icon {
+    opacity: 0.65;
+    flex-shrink: 0;
+  }
+  .honor-cert:hover .cert-badge-icon {
+    opacity: 1;
+  }
 
   /* Skills */
   .skill-list {
@@ -2188,25 +2211,62 @@
           </div>
           <h2 class="section-title" data-i18n="honors_title">荣誉奖项</h2>
         </div>
+        <span class="date-pill" data-i18n="honors_cert_hint">点击查看证书</span>
       </div>
 
       <div class="honor-group">
         <div class="group-label" data-i18n="honors_competition">竞赛获奖</div>
         <ul class="honor-list">
-          <li class="highlight" data-i18n="honor_ccf">CCF 开源创新大赛 · 国家级一等奖</li>
-          <li data-i18n="honor_lanqiao">蓝桥杯 · 省级二等奖</li>
+          <li class="highlight honor-cert" onclick="window.open('assets/certs/ccf.pdf','_blank','noopener')" title="点击查看 PDF 证书">
+            <span data-i18n="honor_ccf">CCF 开源创新大赛 · 国家级一等奖</span>
+            <svg class="cert-badge-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg>
+          </li>
+          <li class="honor-cert" data-zoom-src="assets/certs/lanqiao.jpg" data-zoom-caption-key="honor_lanqiao">
+            <span data-i18n="honor_lanqiao">蓝桥杯 · 省级二等奖</span>
+          </li>
+          <li class="honor-cert" data-zoom-src="assets/certs/jishe.jpg" data-zoom-caption-key="honor_jishe">
+            <span data-i18n="honor_jishe">中国大学生计算机设计大赛</span>
+          </li>
           <li data-i18n="honor_service">服务外包创新大赛 · 省级三等奖</li>
+          <li class="honor-cert" data-zoom-src="assets/certs/math.jpg" data-zoom-caption-key="honor_math">
+            <span data-i18n="honor_math">全国大学生数学竞赛</span>
+          </li>
+          <li class="honor-cert" data-zoom-src="assets/certs/neccs.jpg" data-zoom-caption-key="honor_neccs">
+            <span data-i18n="honor_neccs">全国大学生英语竞赛</span>
+          </li>
+          <li class="honor-cert" data-zoom-src="assets/certs/acm.jpg" data-zoom-caption-key="honor_acm">
+            <span data-i18n="honor_acm">ACM 程序设计竞赛</span>
+          </li>
+          <li class="honor-cert" data-zoom-src="assets/certs/party-quiz.png" data-zoom-caption-key="honor_party">
+            <span data-i18n="honor_party">党员知识竞赛</span>
+          </li>
         </ul>
       </div>
 
       <div class="honor-group">
         <div class="group-label" data-i18n="honors_scholarship">奖学金及表彰</div>
         <ul class="honor-list">
-          <li data-i18n="honor_first_prize">一等奖学金</li>
-          <li data-i18n="honor_sanhao">三好学生</li>
-          <li data-i18n="honor_cadre">优秀班干部</li>
-          <li data-i18n="honor_member">优秀团员</li>
-          <li data-i18n="honor_innovation">科技创新先进个人</li>
+          <li class="honor-cert" data-zoom-src="assets/certs/scholarship-first.jpg" data-zoom-caption-key="honor_first_prize">
+            <span data-i18n="honor_first_prize">一等学业奖学金</span>
+          </li>
+          <li class="honor-cert" data-zoom-src="assets/certs/scholarship-cxcy.jpg" data-zoom-caption-key="honor_cxcy">
+            <span data-i18n="honor_cxcy">创新创业奖学金</span>
+          </li>
+          <li class="honor-cert" data-zoom-src="assets/certs/scholarship-comp.jpg" data-zoom-caption-key="honor_comp_sch">
+            <span data-i18n="honor_comp_sch">学科竞赛奖学金</span>
+          </li>
+          <li class="honor-cert" data-zoom-src="assets/certs/sanhao.jpg" data-zoom-caption-key="honor_sanhao">
+            <span data-i18n="honor_sanhao">三好学生</span>
+          </li>
+          <li class="honor-cert" data-zoom-src="assets/certs/cadre.jpg" data-zoom-caption-key="honor_cadre">
+            <span data-i18n="honor_cadre">优秀学生干部</span>
+          </li>
+          <li class="honor-cert" data-zoom-src="assets/certs/member.jpg" data-zoom-caption-key="honor_member">
+            <span data-i18n="honor_member">优秀团员</span>
+          </li>
+          <li class="honor-cert" data-zoom-src="assets/certs/innovation.jpg" data-zoom-caption-key="honor_innovation">
+            <span data-i18n="honor_innovation">科技创新先进个人</span>
+          </li>
         </ul>
       </div>
     </section>
@@ -2387,14 +2447,22 @@ const i18n = {
     intern2_work: "参与广告主后台、辅警招考 UniApp 项目开发，基于 RBAC 搭建多角色权限管控体系，二次封装通用表单组件完成复杂广告配置业务；通过分包构建、代码压缩、虚拟列表等方案优化包体积与大数据列表渲染性能，运用设计模式封装 ECharts 可视化组件，实现多端业务高效落地。",
     // Honors
     honors_title: "荣誉奖项",
+    honors_cert_hint: "点击查看证书",
     honors_competition: "竞赛获奖",
     honor_ccf: "CCF 开源创新大赛 · 国家级一等奖",
     honor_lanqiao: "蓝桥杯 · 省级二等奖",
+    honor_jishe: "中国大学生计算机设计大赛",
     honor_service: "服务外包创新大赛 · 省级三等奖",
+    honor_math: "全国大学生数学竞赛",
+    honor_neccs: "全国大学生英语竞赛",
+    honor_acm: "ACM 程序设计竞赛",
+    honor_party: "党员知识竞赛",
     honors_scholarship: "奖学金及表彰",
-    honor_first_prize: "一等奖学金",
+    honor_first_prize: "一等学业奖学金",
+    honor_cxcy: "创新创业奖学金",
+    honor_comp_sch: "学科竞赛奖学金",
     honor_sanhao: "三好学生",
-    honor_cadre: "优秀班干部",
+    honor_cadre: "优秀学生干部",
     honor_member: "优秀团员",
     honor_innovation: "科技创新先进个人",
     // Skills
@@ -2499,14 +2567,22 @@ const i18n = {
     intern2_work: "Participated in advertiser dashboard and police recruitment UniApp projects. Built RBAC-based multi-role permission management, developed reusable form components for complex ad configuration workflows. Optimized bundle size and large-list rendering performance through subpackage builds, code compression, and virtual scrolling. Designed reusable ECharts visualization components using design patterns for cross-platform deployment.",
     // Honors
     honors_title: "Honors & Awards",
+    honors_cert_hint: "Click to view cert",
     honors_competition: "Competitions",
     honor_ccf: "CCF Open-Source Innovation Contest · National First Prize",
     honor_lanqiao: "Lanqiao Cup · Provincial Second Prize",
+    honor_jishe: "China Collegiate Computing Contest",
     honor_service: "Service Outsourcing Innovation Contest · Provincial Third Prize",
+    honor_math: "Chinese Mathematics Competitions (CMC)",
+    honor_neccs: "National English Competition for College Students",
+    honor_acm: "ACM Programming Contest",
+    honor_party: "Party Knowledge Competition",
     honors_scholarship: "Scholarships & Recognitions",
-    honor_first_prize: "First-Class Scholarship",
+    honor_first_prize: "First-Class Academic Scholarship",
+    honor_cxcy: "Innovation & Entrepreneurship Scholarship",
+    honor_comp_sch: "Academic Competition Scholarship",
     honor_sanhao: "Merit Student",
-    honor_cadre: "Outstanding Class Officer",
+    honor_cadre: "Outstanding Student Officer",
     honor_member: "Outstanding League Member",
     honor_innovation: "Sci-Tech Innovation Pioneer",
     // Skills
