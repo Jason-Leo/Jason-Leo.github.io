@@ -830,7 +830,7 @@
   /* ===== Research / Publications ===== */
   .pub-item {
     display: grid;
-    grid-template-columns: 310px 1fr;
+    grid-template-columns: 380px 1fr;
     gap: 26px;
     align-items: center;
     margin-bottom: 18px;
@@ -944,7 +944,7 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 12px;
     margin: 14px 0 18px;
-    align-items: start;
+    align-items: stretch;
   }
   .pub-subfig {
     background: var(--surface-subtle);
@@ -963,7 +963,9 @@
   }
   .pub-subfig img {
     width: 100%;
-    height: auto;
+    height: 175px;
+    object-fit: contain;
+    background: var(--glass-bg-strong);
     display: block;
   }
   .pub-subfig figcaption {
