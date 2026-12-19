@@ -1228,6 +1228,78 @@
     text-align: justify;
   }
 
+  /* ===== GitHub Open-Source Projects ===== */
+  .repo-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .repo-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 18px 20px;
+    border-radius: var(--radius-lg);
+    background: var(--surface-subtle);
+    border: 1px solid var(--hairline-subtle);
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+  }
+  .repo-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent-border);
+    background: var(--glass-hover);
+  }
+  .repo-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .repo-name {
+    font-family: var(--font-mono);
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--text);
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .repo-card:hover .repo-name {
+    color: var(--accent);
+  }
+  .repo-desc {
+    font-size: 13.5px;
+    color: var(--text-muted);
+    line-height: 1.55;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .repo-meta {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+  .repo-meta span {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .lang-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--accent);
+    display: inline-block;
+  }
+
   /* ===== Two-Column Modular Row (Honors + Skills) ===== */
   .dual-grid {
     display: grid;
@@ -1543,7 +1615,8 @@
       border-radius: 20px;
     }
     .gallery-grid,
-    .pub-subfigs {
+    .pub-subfigs,
+    .repo-grid {
       grid-template-columns: 1fr;
     }
     .hero-identity {
@@ -1680,6 +1753,7 @@
       <a href="#education" data-i18n="tab_edu">教育经历</a>
       <a href="#research" data-i18n="tab_research">科研论文</a>
       <a href="#internship" data-i18n="tab_intern">实习经历</a>
+      <a href="#projects" data-i18n="tab_projects">开源项目</a>
       <a href="#honors" data-i18n="tab_honors">荣誉奖项</a>
       <a href="#skills" data-i18n="tab_skills">技能清单</a>
     </nav>
@@ -2056,6 +2130,23 @@
     </div>
   </section>
 
+  <!-- ====== GitHub 开源项目 ====== -->
+  <section class="glass-card" id="projects">
+    <div class="section-head">
+      <div class="section-title-group">
+        <div class="section-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+        </div>
+        <h2 class="section-title" data-i18n="projects_title">开源项目</h2>
+      </div>
+      <a class="meta-tag-accent" href="https://github.com/Jason-Leo" target="_blank" rel="noopener noreferrer" data-i18n="projects_all">GitHub 主页 ↗</a>
+    </div>
+
+    <div class="repo-grid" id="repo-grid">
+      <!-- Dynamically populated from GitHub API with fallback -->
+    </div>
+  </section>
+
   <!-- ====== 荣誉奖项 + 技能清单 双栏模块 ====== -->
   <div class="dual-grid">
     <!-- 荣誉奖项 -->
@@ -2112,7 +2203,7 @@
 
   <!-- ====== Footer ====== -->
   <footer class="footer">
-    <p data-i18n="footer_text">李嘉杰 · 长沙理工大学软件工程 · 202308130108@csust.edu.cn</p>
+    <p><span data-i18n="footer_text">李嘉杰 · 长沙理工大学软件工程 · 202308130108@csust.edu.cn</span> <span id="last-updated" style="opacity:.75;margin-left:8px;font-family:var(--font-mono);font-size:12px;"></span></p>
     <a class="back-top" href="#top" data-i18n="back_top">返回顶部 ↑</a>
   </footer>
 
@@ -2191,6 +2282,9 @@ const i18n = {
     news_4: "荣获 <b>CCF 开源创新大赛国家级一等奖</b> 及 <b>蓝桥杯省级二等奖</b>。",
     tab_research: "科研论文",
     tab_intern: "实习经历",
+    tab_projects: "开源项目",
+    projects_title: "开源项目",
+    projects_all: "GitHub 主页 ↗",
     tab_honors: "荣誉奖项",
     tab_skills: "技能清单",
     tab_gallery: "生活瞬间",
@@ -2292,6 +2386,9 @@ const i18n = {
     news_4: "Won <b>National First Prize</b> at the CCF Open-Source Innovation Contest and <b>Provincial Second Prize</b> at Lanqiao Cup.",
     tab_research: "Research",
     tab_intern: "Experience",
+    tab_projects: "Open Source",
+    projects_title: "Open-Source Projects",
+    projects_all: "GitHub Profile ↗",
     tab_honors: "Honors",
     tab_skills: "Skills",
     tab_gallery: "Gallery",
@@ -2735,6 +2832,68 @@ const i18n = {
       closeCmd();
     }
   });
+  // --- GitHub Open-Source Projects & Dynamic Last Updated ---
+  const repoGrid = document.getElementById('repo-grid');
+  const lastUpdatedEl = document.getElementById('last-updated');
+  const LANG_COLORS = {
+    JavaScript: '#f1e05a', TypeScript: '#3178c6', Python: '#3572A5',
+    HTML: '#e34c26', CSS: '#563d7c', Vue: '#41b883', 'C++': '#f34b7d'
+  };
+  const FALLBACK_REPOS = [
+    { name: 'Jason-Leo.github.io', html_url: 'https://github.com/Jason-Leo/Jason-Leo.github.io', description: 'Personal academic & engineering homepage with glassmorphism UI.', language: 'HTML', stargazers_count: 1, forks_count: 0 },
+    { name: 'thickboard', html_url: 'https://github.com/Jason-Leo/thickboard', description: 'MERN full-stack web application project.', language: 'JavaScript', stargazers_count: 0, forks_count: 0 },
+    { name: 'eatwhat', html_url: 'https://github.com/Jason-Leo/eatwhat', description: 'Decision helper web app for daily meal choices.', language: 'JavaScript', stargazers_count: 0, forks_count: 0 },
+    { name: 'book-store', html_url: 'https://github.com/Jason-Leo/book-store', description: 'Full-stack online bookstore application.', language: 'JavaScript', stargazers_count: 0, forks_count: 0 }
+  ];
+
+  function renderRepos(repos) {
+    if (!repoGrid) return;
+    repoGrid.innerHTML = repos.slice(0, 4).map(r => {
+      const color = LANG_COLORS[r.language] || 'var(--accent)';
+      const desc = r.description || (currentLang === 'en' ? 'Open-source repository on GitHub.' : 'GitHub 开源项目仓库');
+      return `
+        <a class="repo-card" href="${r.html_url}" target="_blank" rel="noopener noreferrer">
+          <div>
+            <div class="repo-top">
+              <span class="repo-name">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+                ${r.name}
+              </span>
+              <span style="color:var(--text-dim);font-size:12px;">↗</span>
+            </div>
+            <p class="repo-desc" style="margin-top:6px;">${desc}</p>
+          </div>
+          <div class="repo-meta">
+            ${r.language ? `<span><i class="lang-dot" style="background:${color}"></i>${r.language}</span>` : ''}
+            <span>★ ${r.stargazers_count ?? 0}</span>
+            <span>⑂ ${r.forks_count ?? 0}</span>
+          </div>
+        </a>
+      `;
+    }).join('');
+  }
+
+  renderRepos(FALLBACK_REPOS);
+  fetch('https://api.github.com/users/Jason-Leo/repos?sort=updated&per_page=6')
+    .then(res => res.ok ? res.json() : null)
+    .then(data => {
+      if (Array.isArray(data) && data.length) {
+        const own = data.filter(r => !r.fork);
+        if (own.length) renderRepos(own);
+      }
+    })
+    .catch(() => {});
+
+  fetch('https://api.github.com/repos/Jason-Leo/Jason-Leo.github.io/commits/main')
+    .then(res => res.ok ? res.json() : null)
+    .then(data => {
+      const iso = data?.commit?.committer?.date;
+      if (iso && lastUpdatedEl) {
+        const dateStr = iso.slice(0, 10);
+        lastUpdatedEl.textContent = `· Updated ${dateStr}`;
+      }
+    })
+    .catch(() => {});
 })();
 </script>
 
