@@ -756,6 +756,67 @@
     color: var(--text-muted);
     margin-top: 2px;
   }
+  .edu-head-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .edu-emblem {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "Noto Serif SC", serif;
+    font-weight: 800;
+    font-size: 14px;
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14);
+    border: 2px solid rgba(255, 255, 255, 0.75);
+    user-select: none;
+  }
+  .edu-emblem.csu { background: linear-gradient(135deg, #004ea2, #0284c7); }
+  .edu-emblem.csust { background: linear-gradient(135deg, #0f4c81, #0d9488); }
+  .edu-emblem.cj { background: linear-gradient(135deg, #9b1c2c, #c81e3a); }
+  .edu-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px;
+  }
+  .edu-tag {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--glass-bg-strong);
+    border: 1px solid var(--hairline);
+    color: var(--text-secondary);
+  }
+  .edu-tag.accent {
+    background: var(--accent-soft);
+    border-color: var(--accent-border);
+    color: var(--accent);
+  }
+  .edu-tag.crimson {
+    background: rgba(185, 28, 28, 0.09);
+    border-color: rgba(185, 28, 28, 0.22);
+    color: #b91c1c;
+  }
+  [data-theme="dark"] .edu-tag.crimson {
+    color: #fca5a5;
+    background: rgba(248, 113, 113, 0.14);
+    border-color: rgba(248, 113, 113, 0.28);
+  }
+  .edu-motto {
+    margin-top: 10px;
+    font-size: 12.5px;
+    color: var(--text-muted);
+    font-style: italic;
+    letter-spacing: 0.04em;
+  }
   .edu-photo-wrap {
     border-radius: var(--radius-md);
     overflow: hidden;
@@ -2085,12 +2146,21 @@
         <div class="edu-card">
           <div>
             <div class="edu-top">
-              <div>
-                <div class="edu-school" data-i18n="edu_csu_name">中南大学 · 人工智能学院</div>
-                <div class="edu-degree" data-i18n="edu_csu_desc">硕士（2026.09 推免录取） · 人工智能（085410）</div>
+              <div class="edu-head-row">
+                <div class="edu-emblem csu" title="中南大学">中南</div>
+                <div>
+                  <div class="edu-school" data-i18n="edu_csu_name">中南大学 · 人工智能学院</div>
+                  <div class="edu-degree" data-i18n="edu_csu_desc">硕士（2026.09 推免录取） · 人工智能（085410）</div>
+                </div>
               </div>
               <span class="date-pill" data-i18n="edu_csu_date">2027.09 – 2030.06</span>
             </div>
+            <div class="edu-tags">
+              <span class="edu-tag accent">985 / 211 / 双一流</span>
+              <span class="edu-tag" data-i18n="edu_csu_tag1">人工智能 · 085410</span>
+              <span class="edu-tag" data-i18n="edu_csu_tag2">湖南长沙 · 岳麓山下</span>
+            </div>
+            <div class="edu-motto" data-i18n="edu_csu_motto">校训：知行合一 · 经世致用</div>
           </div>
           <div class="edu-photo-wrap" data-zoom-src="assets/edu-csu.jpg" data-zoom-caption-key="edu_csu_name">
             <img src="assets/edu-csu.jpg" alt="中南大学" loading="lazy">
@@ -2104,9 +2174,12 @@
         <div class="edu-card">
           <div>
             <div class="edu-top">
-              <div>
-                <div class="edu-school" data-i18n="edu_school">长沙理工大学 · 计算机学院 · 软件工程</div>
-                <div class="edu-degree" data-i18n="edu_csust_desc">工学学士 · 本科在读（专业排名 2 / 164，前 1.2%）</div>
+              <div class="edu-head-row">
+                <div class="edu-emblem csust" title="长沙理工大学">长理</div>
+                <div>
+                  <div class="edu-school" data-i18n="edu_school">长沙理工大学 · 计算机学院 · 软件工程</div>
+                  <div class="edu-degree" data-i18n="edu_csust_desc">工学学士 · 本科在读（专业排名 2 / 164，前 1.2%）</div>
+                </div>
               </div>
               <span class="date-pill" data-i18n="edu_date">2023.09 – 2027.06</span>
             </div>
@@ -2123,6 +2196,7 @@
               <span class="lang-badge">CET-4 · 510</span>
               <span class="lang-badge">CET-6 · 509</span>
             </div>
+            <div class="edu-motto" data-i18n="edu_csust_motto">校训：博学 · 力行 · 守正 · 拓新</div>
           </div>
           <div class="edu-photo-wrap" data-zoom-src="assets/edu-csust.jpg" data-zoom-caption-key="edu_school">
             <img src="assets/edu-csust.jpg" alt="长沙理工大学" loading="lazy">
@@ -2136,12 +2210,20 @@
         <div class="edu-card">
           <div>
             <div class="edu-top">
-              <div>
-                <div class="edu-school" data-i18n="edu_cj_name">长郡中学</div>
-                <div class="edu-degree" data-i18n="edu_cj_desc">高中阶段 · 湖南长沙</div>
+              <div class="edu-head-row">
+                <div class="edu-emblem cj" title="长郡中学">长郡</div>
+                <div>
+                  <div class="edu-school" data-i18n="edu_cj_name">长郡中学</div>
+                  <div class="edu-degree" data-i18n="edu_cj_desc">高中阶段 · 湖南长沙</div>
+                </div>
               </div>
               <span class="date-pill">2020.09 – 2023.06</span>
             </div>
+            <div class="edu-tags">
+              <span class="edu-tag crimson" data-i18n="edu_cj_tag1">百年名校 · 省示范高中</span>
+              <span class="edu-tag" data-i18n="edu_cj_tag2">长沙四大名校</span>
+            </div>
+            <div class="edu-motto" data-i18n="edu_cj_motto">校训：朴实沉毅</div>
           </div>
           <div class="edu-photo-wrap" data-zoom-src="assets/edu-changjun.jpg" data-zoom-caption-key="edu_cj_name">
             <img src="assets/edu-changjun.jpg" alt="长郡中学" loading="lazy">
@@ -2493,6 +2575,13 @@ const i18n = {
     edu_csust_desc: "工学学士 · 本科在读（专业排名 2 / 164，前 1.2%）",
     edu_cj_name: "长郡中学",
     edu_cj_desc: "高中阶段 · 湖南长沙",
+    edu_csu_tag1: "人工智能 · 085410",
+    edu_csu_tag2: "湖南长沙 · 岳麓山下",
+    edu_csu_motto: "校训：知行合一 · 经世致用",
+    edu_csust_motto: "校训：博学 · 力行 · 守正 · 拓新",
+    edu_cj_tag1: "百年名校 · 省示范高中",
+    edu_cj_tag2: "长沙四大名校",
+    edu_cj_motto: "校训：朴实沉毅",
     arch_caption: "Fig. 1 · CrackDINO 整体网络架构图（点击查看大图）",
     edu_date: "2023.09 – 2027.06",
     edu_avg: "加权平均分",
@@ -2613,6 +2702,13 @@ const i18n = {
     edu_csust_desc: "B.Eng. Undergraduate · Rank 2 / 164 (Top 1.2%)",
     edu_cj_name: "Changjun High School",
     edu_cj_desc: "High School · Changsha, Hunan",
+    edu_csu_tag1: "Artificial Intelligence · 085410",
+    edu_csu_tag2: "Changsha, Hunan · Yuelu Mountain",
+    edu_csu_motto: "Motto: Unity of Knowledge and Action · Pragmatism",
+    edu_csust_motto: "Motto: Erudition · Practice · Integrity · Innovation",
+    edu_cj_tag1: "Century-Old Key High School",
+    edu_cj_tag2: "Top 4 High Schools in Changsha",
+    edu_cj_motto: "Motto: Simplicity, Honesty, Perseverance",
     arch_caption: "Fig. 1 · Overall Architecture of CrackDINO (Click to zoom)",
     edu_date: "2023.09 – 2027.06",
     edu_avg: "Weighted Average",
