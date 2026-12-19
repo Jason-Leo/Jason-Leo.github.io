@@ -524,6 +524,93 @@
     white-space: nowrap;
   }
 
+  /* ===== Hero Status Callout ===== */
+  .hero-callout {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 9px 14px;
+    border-radius: var(--radius-md);
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-border);
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--text);
+    line-height: 1.5;
+  }
+  .hero-callout-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--teal);
+    flex-shrink: 0;
+  }
+
+  /* ===== Scrollable News Feed ===== */
+  .news-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-height: 210px;
+    overflow-y: auto;
+    padding-right: 6px;
+  }
+  .news-list::-webkit-scrollbar {
+    width: 5px;
+  }
+  .news-list::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .news-list::-webkit-scrollbar-thumb {
+    background: var(--hairline);
+    border-radius: 999px;
+  }
+  .news-item {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    padding: 10px 14px;
+    border-radius: var(--radius-md);
+    background: var(--surface-subtle);
+    border: 1px solid var(--hairline-subtle);
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+  }
+  .news-date {
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--text-muted);
+    flex-shrink: 0;
+  }
+  .news-badge {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    flex-shrink: 0;
+    letter-spacing: 0.01em;
+  }
+  .news-badge.pub {
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  .news-badge.intern {
+    background: var(--teal-soft);
+    color: var(--teal);
+  }
+  .news-badge.award {
+    background: var(--amber-soft);
+    color: var(--amber);
+  }
+  .news-text b {
+    color: var(--text);
+    font-weight: 600;
+  }
+
   /* ===== Education Timeline ===== */
   .edu-timeline {
     position: relative;
@@ -1465,6 +1552,7 @@
     </a>
 
     <nav class="nav-links" aria-label="Section Navigation">
+      <a href="#news" data-i18n="tab_news">最新动态</a>
       <a href="#education" data-i18n="tab_edu">教育经历</a>
       <a href="#research" data-i18n="tab_research">科研论文</a>
       <a href="#internship" data-i18n="tab_intern">实习经历</a>
@@ -1540,6 +1628,12 @@
           <svg class="copy-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
         </button>
       </div>
+
+      <!-- Status Callout -->
+      <div class="hero-callout">
+        <span class="hero-callout-dot" aria-hidden="true"></span>
+        <span data-i18n="hero_callout">正在积极关注 2027 届推免保研及 AI / 前端开发实习机会，欢迎邮件或微信交流！</span>
+      </div>
     </div>
 
     <!-- Hero Key Academic Stats -->
@@ -1560,6 +1654,42 @@
         <span class="stat-badge" data-i18n="edu_rank_pct">前 1.2%</span>
       </div>
     </div>
+  </section>
+
+  <!-- ====== 最新动态 (News) ====== -->
+  <section class="glass-card" id="news">
+    <div class="section-head">
+      <div class="section-title-group">
+        <div class="section-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+        </div>
+        <h2 class="section-title" data-i18n="news_title">最新动态</h2>
+      </div>
+      <span class="date-pill">News</span>
+    </div>
+
+    <ul class="news-list">
+      <li class="news-item">
+        <span class="news-date">[2026.07]</span>
+        <span class="news-badge pub">Publication</span>
+        <span class="news-text" data-i18n="news_1">第一作者论文 <b>CrackDINO</b> 被 <b>ICIC 2026</b> 录用并正式发表！</span>
+      </li>
+      <li class="news-item">
+        <span class="news-date">[2026.01]</span>
+        <span class="news-badge intern">Internship</span>
+        <span class="news-text" data-i18n="news_2">加入 <b>金蝶软件（中国）有限公司</b> 管易研发部门，担任前端实习生。</span>
+      </li>
+      <li class="news-item">
+        <span class="news-date">[2025.06]</span>
+        <span class="news-badge intern">Internship</span>
+        <span class="news-text" data-i18n="news_3">加入 <b>湖南聚恒科技有限公司</b>，担任前端实习生，负责多端 UniApp 与可视化组件开发。</span>
+      </li>
+      <li class="news-item">
+        <span class="news-date">[2025.05]</span>
+        <span class="news-badge award">Award</span>
+        <span class="news-text" data-i18n="news_4">荣获 <b>CCF 开源创新大赛国家级一等奖</b> 及 <b>蓝桥杯省级二等奖</b>。</span>
+      </li>
+    </ul>
   </section>
 
   <!-- ====== 教育经历（时间轴 + 校园配图） ====== -->
@@ -1900,7 +2030,14 @@ const i18n = {
     hero_role: "<strong>长沙理工大学</strong> · 计算机学院 · 软件工程",
     grade: "2023级本科生 · 2027届应届生",
     export_pdf: "导出 PDF",
+    tab_news: "最新动态",
     tab_edu: "教育经历",
+    hero_callout: "正在积极关注 2027 届推免保研及 AI / 前端开发实习机会，欢迎邮件或微信交流！",
+    news_title: "最新动态",
+    news_1: "第一作者论文 <b>CrackDINO</b> 被 <b>ICIC 2026</b> 录用并正式发表！",
+    news_2: "加入 <b>金蝶软件（中国）有限公司</b> 管易研发部门，担任前端实习生。",
+    news_3: "加入 <b>湖南聚恒科技有限公司</b>，担任前端实习生，负责多端 UniApp 与可视化组件开发。",
+    news_4: "荣获 <b>CCF 开源创新大赛国家级一等奖</b> 及 <b>蓝桥杯省级二等奖</b>。",
     tab_research: "科研论文",
     tab_intern: "实习经历",
     tab_honors: "荣誉奖项",
@@ -1993,7 +2130,14 @@ const i18n = {
     hero_role: "<strong>Changsha University of Science &amp; Technology</strong> · Software Engineering",
     grade: "Class of 2027 · Undergraduate",
     export_pdf: "Export PDF",
+    tab_news: "News",
     tab_edu: "Education",
+    hero_callout: "Actively exploring 2027 graduate admission opportunities and AI / Frontend internships — feel free to reach out!",
+    news_title: "News",
+    news_1: "First-author paper <b>CrackDINO</b> was accepted and published at <b>ICIC 2026</b>!",
+    news_2: "Joined <b>Kingdee Software (China) Co., Ltd.</b> (E-Commerce R&D) as a Frontend Intern.",
+    news_3: "Joined <b>Hunan Juheng Technology Co., Ltd.</b> as a Frontend Intern working on UniApp & ECharts.",
+    news_4: "Won <b>National First Prize</b> at the CCF Open-Source Innovation Contest and <b>Provincial Second Prize</b> at Lanqiao Cup.",
     tab_research: "Research",
     tab_intern: "Experience",
     tab_honors: "Honors",
