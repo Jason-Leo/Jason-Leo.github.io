@@ -1443,6 +1443,61 @@
     opacity: 1;
   }
 
+  /* ===== Seamless Certificate Marquee ===== */
+  .cert-marquee {
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 1px solid var(--hairline-subtle);
+    overflow: hidden;
+    position: relative;
+    mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+  }
+  .cert-track {
+    display: flex;
+    gap: 14px;
+    width: max-content;
+    animation: certMarquee 40s linear infinite;
+  }
+  .cert-marquee:hover .cert-track {
+    animation-play-state: paused;
+  }
+  @keyframes certMarquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  .cert-slide {
+    width: 190px;
+    flex-shrink: 0;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    background: var(--surface-subtle);
+    border: 1px solid var(--hairline);
+    cursor: zoom-in;
+    transition: transform 0.25s ease, border-color 0.25s ease;
+  }
+  .cert-slide:hover {
+    transform: translateY(-3px);
+    border-color: var(--accent-border);
+  }
+  .cert-slide img {
+    width: 100%;
+    height: 126px;
+    object-fit: cover;
+    display: block;
+    background: #ffffff;
+  }
+  .cert-slide-cap {
+    padding: 6px 9px;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-align: center;
+  }
+
   /* Skills */
   .skill-list {
     list-style: none;
@@ -1851,7 +1906,6 @@
       <a href="#research" data-i18n="tab_research">科研论文</a>
       <a href="#internship" data-i18n="tab_intern">实习经历</a>
       <a href="#honors" data-i18n="tab_honors">荣誉奖项</a>
-      <a href="#skills" data-i18n="tab_skills">技能清单</a>
     </nav>
 
     <div class="nav-controls">
@@ -2243,96 +2297,79 @@
     </div>
   </section>
 
-  <!-- ====== 荣誉奖项 + 技能清单 双栏模块 ====== -->
-  <div class="dual-grid">
-    <!-- 荣誉奖项 -->
-    <section class="glass-card" id="honors">
-      <div class="section-head">
-        <div class="section-title-group">
-          <div class="section-icon">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
-          </div>
-          <h2 class="section-title" data-i18n="honors_title">荣誉奖项</h2>
+  <!-- ====== 荣誉奖项 + 奖状画廊轮播 ====== -->
+  <section class="glass-card" id="honors">
+    <div class="section-head">
+      <div class="section-title-group">
+        <div class="section-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
         </div>
-        <span class="date-pill" data-i18n="honors_cert_hint">点击查看证书</span>
+        <h2 class="section-title" data-i18n="honors_title">荣誉奖项</h2>
       </div>
+      <span class="date-pill" data-i18n="honors_cert_hint">点击查看证书</span>
+    </div>
 
-      <div class="honor-group">
-        <div class="group-label" data-i18n="honors_competition">竞赛获奖</div>
-        <ul class="honor-list">
-          <li class="highlight honor-cert" onclick="window.open('assets/certs/ccf.pdf','_blank','noopener')" title="点击查看 PDF 证书">
-            <span data-i18n="honor_ccf">CCF 开源创新大赛 · 国家级一等奖</span>
-            <svg class="cert-badge-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg>
-          </li>
-          <li class="honor-cert" data-zoom-src="assets/certs/lanqiao.jpg" data-zoom-caption-key="honor_lanqiao">
-            <span data-i18n="honor_lanqiao">蓝桥杯 · 省级二等奖</span>
-          </li>
-          <li class="honor-cert" data-zoom-src="assets/certs/jishe.jpg" data-zoom-caption-key="honor_jishe">
-            <span data-i18n="honor_jishe">中国大学生计算机设计大赛</span>
-          </li>
-          <li data-i18n="honor_service">服务外包创新大赛 · 省级三等奖</li>
-          <li class="honor-cert" data-zoom-src="assets/certs/math.jpg" data-zoom-caption-key="honor_math">
-            <span data-i18n="honor_math">全国大学生数学竞赛</span>
-          </li>
-          <li class="honor-cert" data-zoom-src="assets/certs/neccs.jpg" data-zoom-caption-key="honor_neccs">
-            <span data-i18n="honor_neccs">全国大学生英语竞赛</span>
-          </li>
-          <li class="honor-cert" data-zoom-src="assets/certs/acm.jpg" data-zoom-caption-key="honor_acm">
-            <span data-i18n="honor_acm">ACM 程序设计竞赛</span>
-          </li>
-          <li class="honor-cert" data-zoom-src="assets/certs/party-quiz.png" data-zoom-caption-key="honor_party">
-            <span data-i18n="honor_party">党员知识竞赛</span>
-          </li>
-        </ul>
-      </div>
-
-      <div class="honor-group">
-        <div class="group-label" data-i18n="honors_scholarship">奖学金及表彰</div>
-        <ul class="honor-list">
-          <li class="honor-cert" data-zoom-src="assets/certs/scholarship-first.jpg" data-zoom-caption-key="honor_first_prize">
-            <span data-i18n="honor_first_prize">一等学业奖学金</span>
-          </li>
-          <li class="honor-cert" data-zoom-src="assets/certs/scholarship-cxcy.jpg" data-zoom-caption-key="honor_cxcy">
-            <span data-i18n="honor_cxcy">创新创业奖学金</span>
-          </li>
-          <li class="honor-cert" data-zoom-src="assets/certs/scholarship-comp.jpg" data-zoom-caption-key="honor_comp_sch">
-            <span data-i18n="honor_comp_sch">学科竞赛奖学金</span>
-          </li>
-          <li class="honor-cert" data-zoom-src="assets/certs/sanhao.jpg" data-zoom-caption-key="honor_sanhao">
-            <span data-i18n="honor_sanhao">三好学生</span>
-          </li>
-          <li class="honor-cert" data-zoom-src="assets/certs/cadre.jpg" data-zoom-caption-key="honor_cadre">
-            <span data-i18n="honor_cadre">优秀学生干部</span>
-          </li>
-          <li class="honor-cert" data-zoom-src="assets/certs/member.jpg" data-zoom-caption-key="honor_member">
-            <span data-i18n="honor_member">优秀团员</span>
-          </li>
-          <li class="honor-cert" data-zoom-src="assets/certs/innovation.jpg" data-zoom-caption-key="honor_innovation">
-            <span data-i18n="honor_innovation">科技创新先进个人</span>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- 技能清单 -->
-    <section class="glass-card" id="skills">
-      <div class="section-head">
-        <div class="section-title-group">
-          <div class="section-icon">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-          </div>
-          <h2 class="section-title" data-i18n="skills_title">技能清单</h2>
-        </div>
-      </div>
-
-      <ul class="skill-list">
-        <li><span class="skill-bullet"></span><span data-i18n="skill_1">熟悉 <b>Python</b>、<b>TypeScript</b>、<b>C/C++</b>，掌握面向对象与常用设计模式</span></li>
-        <li><span class="skill-bullet"></span><span data-i18n="skill_2">熟悉 <b>PyTorch</b> 与 <b>OpenCV</b>，精通深度学习模型构建、训练及计算机视觉任务</span></li>
-        <li><span class="skill-bullet"></span><span data-i18n="skill_3">熟练运用 <b>Claude Skills</b>、<b>Prompt Engineering</b> 及 <b>MCP</b> 等 AI 工具，辅助代码生成、调试与开发提效</span></li>
-        <li><span class="skill-bullet"></span><span data-i18n="skill_4">熟悉 <b>Git</b>、<b>Linux</b>、<b>Docker</b> 基础使用，<b>LaTeX</b> 论文排版，<b>Visio</b>、<b>PPT</b> 架构绘图，英文六级可顺畅阅读顶会论文</span></li>
+    <div class="honor-group">
+      <div class="group-label" data-i18n="honors_competition">竞赛获奖</div>
+      <ul class="honor-list">
+        <li class="highlight honor-cert" onclick="window.open('assets/certs/ccf.pdf','_blank','noopener')" title="点击查看 PDF 证书">
+          <span data-i18n="honor_ccf">CCF 开源创新大赛 · 国家级一等奖</span>
+          <svg class="cert-badge-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg>
+        </li>
+        <li class="honor-cert" data-zoom-src="assets/certs/lanqiao.jpg" data-zoom-caption-key="honor_lanqiao">
+          <span data-i18n="honor_lanqiao">蓝桥杯 · 省级二等奖</span>
+        </li>
+        <li class="honor-cert" data-zoom-src="assets/certs/jishe.jpg" data-zoom-caption-key="honor_jishe">
+          <span data-i18n="honor_jishe">中国大学生计算机设计大赛</span>
+        </li>
+        <li data-i18n="honor_service">服务外包创新大赛 · 省级三等奖</li>
+        <li class="honor-cert" data-zoom-src="assets/certs/math.jpg" data-zoom-caption-key="honor_math">
+          <span data-i18n="honor_math">全国大学生数学竞赛</span>
+        </li>
+        <li class="honor-cert" data-zoom-src="assets/certs/neccs.jpg" data-zoom-caption-key="honor_neccs">
+          <span data-i18n="honor_neccs">全国大学生英语竞赛</span>
+        </li>
+        <li class="honor-cert" data-zoom-src="assets/certs/acm.jpg" data-zoom-caption-key="honor_acm">
+          <span data-i18n="honor_acm">ACM 程序设计竞赛</span>
+        </li>
+        <li class="honor-cert" data-zoom-src="assets/certs/party-quiz.png" data-zoom-caption-key="honor_party">
+          <span data-i18n="honor_party">党员知识竞赛</span>
+        </li>
       </ul>
-    </section>
-  </div>
+    </div>
+
+    <div class="honor-group">
+      <div class="group-label" data-i18n="honors_scholarship">奖学金及表彰</div>
+      <ul class="honor-list">
+        <li class="honor-cert" data-zoom-src="assets/certs/scholarship-first.jpg" data-zoom-caption-key="honor_first_prize">
+          <span data-i18n="honor_first_prize">一等学业奖学金</span>
+        </li>
+        <li class="honor-cert" data-zoom-src="assets/certs/scholarship-cxcy.jpg" data-zoom-caption-key="honor_cxcy">
+          <span data-i18n="honor_cxcy">创新创业奖学金</span>
+        </li>
+        <li class="honor-cert" data-zoom-src="assets/certs/scholarship-comp.jpg" data-zoom-caption-key="honor_comp_sch">
+          <span data-i18n="honor_comp_sch">学科竞赛奖学金</span>
+        </li>
+        <li class="honor-cert" data-zoom-src="assets/certs/sanhao.jpg" data-zoom-caption-key="honor_sanhao">
+          <span data-i18n="honor_sanhao">三好学生</span>
+        </li>
+        <li class="honor-cert" data-zoom-src="assets/certs/cadre.jpg" data-zoom-caption-key="honor_cadre">
+          <span data-i18n="honor_cadre">优秀学生干部</span>
+        </li>
+        <li class="honor-cert" data-zoom-src="assets/certs/member.jpg" data-zoom-caption-key="honor_member">
+          <span data-i18n="honor_member">优秀团员</span>
+        </li>
+        <li class="honor-cert" data-zoom-src="assets/certs/innovation.jpg" data-zoom-caption-key="honor_innovation">
+          <span data-i18n="honor_innovation">科技创新先进个人</span>
+        </li>
+      </ul>
+    </div>
+
+    <!-- 无缝自动滚动奖状画廊（悬停暂停，点击放大） -->
+    <div class="cert-marquee" aria-label="Certificates Carousel">
+      <div class="cert-track" id="cert-track"></div>
+    </div>
+  </section>
 
   <!-- ====== Footer ====== -->
   <footer class="footer">
@@ -3229,6 +3266,42 @@ const i18n = {
         else el.textContent = target.toFixed(decimals);
       }
       requestAnimationFrame(tick);
+    });
+  }
+  // --- 8. Seamless Certificate Marquee ---
+  const certTrack = document.getElementById('cert-track');
+  const CERT_ITEMS = [
+    { src: 'assets/certs/lanqiao.jpg', key: 'honor_lanqiao', fallback: '蓝桥杯 · 省级二等奖' },
+    { src: 'assets/certs/jishe.jpg', key: 'honor_jishe', fallback: '中国大学生计算机设计大赛' },
+    { src: 'assets/certs/math.jpg', key: 'honor_math', fallback: '全国大学生数学竞赛' },
+    { src: 'assets/certs/neccs.jpg', key: 'honor_neccs', fallback: '全国大学生英语竞赛' },
+    { src: 'assets/certs/acm.jpg', key: 'honor_acm', fallback: 'ACM 程序设计竞赛' },
+    { src: 'assets/certs/party-quiz.png', key: 'honor_party', fallback: '党员知识竞赛' },
+    { src: 'assets/certs/scholarship-first.jpg', key: 'honor_first_prize', fallback: '一等学业奖学金' },
+    { src: 'assets/certs/scholarship-cxcy.jpg', key: 'honor_cxcy', fallback: '创新创业奖学金' },
+    { src: 'assets/certs/scholarship-comp.jpg', key: 'honor_comp_sch', fallback: '学科竞赛奖学金' },
+    { src: 'assets/certs/sanhao.jpg', key: 'honor_sanhao', fallback: '三好学生' },
+    { src: 'assets/certs/cadre.jpg', key: 'honor_cadre', fallback: '优秀学生干部' },
+    { src: 'assets/certs/member.jpg', key: 'honor_member', fallback: '优秀团员' },
+    { src: 'assets/certs/innovation.jpg', key: 'honor_innovation', fallback: '科技创新先进个人' }
+  ];
+  if (certTrack) {
+    const doubled = [...CERT_ITEMS, ...CERT_ITEMS];
+    certTrack.innerHTML = doubled.map(item => `
+      <div class="cert-slide" data-marquee-src="${item.src}" data-marquee-key="${item.key}">
+        <img src="${item.src}" alt="${item.fallback}" loading="lazy">
+        <div class="cert-slide-cap" data-i18n="${item.key}">${item.fallback}</div>
+      </div>
+    `).join('');
+    certTrack.querySelectorAll('.cert-slide').forEach(slide => {
+      slide.addEventListener('click', () => {
+        if (!lightbox || !lightboxImg) return;
+        const src = slide.getAttribute('data-marquee-src');
+        const key = slide.getAttribute('data-marquee-key');
+        lightboxImg.src = src;
+        lightboxCaption.textContent = (i18n[currentLang] && i18n[currentLang][key]) || '';
+        lightbox.classList.add('open');
+      });
     });
   }
 })();
