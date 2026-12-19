@@ -1547,33 +1547,6 @@
   .vinyl-player:hover {
     transform: translateY(-2px);
   }
-  .vinyl-lyric {
-    position: absolute;
-    right: 6px;
-    bottom: calc(100% + 10px);
-    max-width: 240px;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    padding: 5px 12px;
-    border-radius: 999px;
-    background: var(--glass-bg-strong);
-    backdrop-filter: blur(18px) saturate(160%);
-    -webkit-backdrop-filter: blur(18px) saturate(160%);
-    border: 1px solid var(--glass-border);
-    box-shadow: var(--shadow-sm);
-    font-size: 12px;
-    font-weight: 500;
-    color: var(--text-secondary);
-    opacity: 0;
-    transform: translateY(6px);
-    pointer-events: none;
-    transition: opacity 0.35s ease, transform 0.35s ease;
-  }
-  .vinyl-player.playing .vinyl-lyric {
-    opacity: 1;
-    transform: translateY(0);
-  }
   .vinyl-toggle {
     position: relative;
     width: 46px;
@@ -2396,7 +2369,6 @@
 
 <!-- ====== Fixed Vinyl Record Music Player (颜人中 · 缓缓) ====== -->
 <div class="vinyl-player" id="vinyl-player">
-  <div class="vinyl-lyric" id="vinyl-lyric" aria-hidden="true">♪ 缓缓爱心 缓缓安放</div>
   <button class="vinyl-toggle" id="vinyl-toggle" type="button" title="播放 / 暂停《缓缓》" aria-label="播放或暂停背景音乐">
     <div class="vinyl-disc">
       <img class="vinyl-cover" src="assets/album-huanhuan.jpg" alt="缓缓 专辑封面">
@@ -3259,25 +3231,6 @@ const i18n = {
       requestAnimationFrame(tick);
     });
   }
-
-  // --- 8. Vinyl Floating Micro-Lyrics ---
-  const lyricEl = document.getElementById('vinyl-lyric');
-  const HUANHUAN_LYRICS = [
-    '♪ 缓缓爱心 缓缓安放',
-    '♪ 你眉眼弯弯 漾漾目光似水悠悠晃晃',
-    '♪ 情绪也慢慢放敞 此刻正好丢掉迷茫',
-    '♪ 像被打乱的魔方 被你还原了模样'
-  ];
-  let lyricIdx = 0;
-  setInterval(() => {
-    if (!lyricEl || !vinylPlayer || !vinylPlayer.classList.contains('playing')) return;
-    lyricIdx = (lyricIdx + 1) % HUANHUAN_LYRICS.length;
-    lyricEl.style.opacity = '0';
-    setTimeout(() => {
-      lyricEl.textContent = HUANHUAN_LYRICS[lyricIdx];
-      if (vinylPlayer.classList.contains('playing')) lyricEl.style.opacity = '1';
-    }, 260);
-  }, 5500);
 })();
 </script>
 
