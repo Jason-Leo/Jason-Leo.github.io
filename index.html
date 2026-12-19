@@ -1545,6 +1545,33 @@
   .vinyl-player:hover {
     transform: translateY(-2px);
   }
+  .vinyl-lyric {
+    position: absolute;
+    right: 6px;
+    bottom: calc(100% + 10px);
+    max-width: 240px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: var(--glass-bg-strong);
+    backdrop-filter: blur(18px) saturate(160%);
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--shadow-sm);
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    opacity: 0;
+    transform: translateY(6px);
+    pointer-events: none;
+    transition: opacity 0.35s ease, transform 0.35s ease;
+  }
+  .vinyl-player.playing .vinyl-lyric {
+    opacity: 1;
+    transform: translateY(0);
+  }
   .vinyl-toggle {
     position: relative;
     width: 46px;
@@ -1953,16 +1980,16 @@
     <div class="hero-stats">
       <div class="stat-tile">
         <div class="stat-label">GPA</div>
-        <div class="stat-value">3.76<span>/ 4.00</span></div>
+        <div class="stat-value"><em style="font-style:normal;" data-countup="3.76" data-decimals="2">3.76</em><span>/ 4.00</span></div>
       </div>
       <div class="stat-tile">
         <div class="stat-label" data-i18n="edu_avg">加权平均分</div>
-        <div class="stat-value">89.1</div>
+        <div class="stat-value"><em style="font-style:normal;" data-countup="89.1" data-decimals="1">89.1</em></div>
       </div>
       <div class="stat-tile span-2">
         <div>
           <div class="stat-label" data-i18n="edu_rank">专业排名</div>
-          <div class="stat-value">2<span>/ 164</span></div>
+          <div class="stat-value"><em style="font-style:normal;" data-countup="2" data-decimals="0">2</em><span>/ 164</span></div>
         </div>
         <span class="stat-badge" data-i18n="edu_rank_pct">前 1.2%</span>
       </div>
@@ -2128,6 +2155,7 @@
           <div class="pub-links">
             <a class="meta-tag-accent" href="http://poster-openaccess.com/article_detail.php?paper_id=5374&conf=ICIC&year=2026" target="_blank" rel="noopener noreferrer" data-i18n="paper_link_openaccess">论文原文 ↗</a>
             <a class="meta-tag-accent" href="https://www.researchgate.net/publication/411193384_CrackDINO_A_DINOv3-based_Hybrid_Framework_for_Fine-Grained_Crack_Segmentation" target="_blank" rel="noopener noreferrer">ResearchGate ↗</a>
+            <button class="meta-tag-accent" id="copy-bibtex-btn" type="button" style="border:none;cursor:pointer;font-family:var(--font-mono);">BibTeX ⎘</button>
           </div>
           <span class="pub-venue-label">ICIC 2026 (CCF-C)</span>
         </div>
@@ -2366,6 +2394,7 @@
 
 <!-- ====== Fixed Vinyl Record Music Player (颜人中 · 缓缓) ====== -->
 <div class="vinyl-player" id="vinyl-player">
+  <div class="vinyl-lyric" id="vinyl-lyric" aria-hidden="true">♪ 缓缓爱心 缓缓安放</div>
   <button class="vinyl-toggle" id="vinyl-toggle" type="button" title="播放 / 暂停《缓缓》" aria-label="播放或暂停背景音乐">
     <div class="vinyl-disc">
       <img class="vinyl-cover" src="assets/album-huanhuan.jpg" alt="缓缓 专辑封面">
@@ -3182,6 +3211,71 @@ const i18n = {
   }
   updateLiveClock();
   setInterval(updateLiveClock, 30000);
+  // --- 6. CrackDINO BibTeX One-Click Copy ---
+  const bibtexBtn = document.getElementById('copy-bibtex-btn');
+  const CRACKDINO_BIBTEX = `@inproceedings{li2026crackdino,
+  author    = {Jiajie Li and Bin Hu and Jinlai Zhang and Shifa Tang and Kejia Wang},
+  title     = {CrackDINO: A DINOv3-based Hybrid Framework for Fine-Grained Crack Segmentation},
+  booktitle = {Proceedings of the 22nd International Conference on Intelligent Computing (ICIC 2026)},
+  pages     = {874--891},
+  year      = {2026},
+  doi       = {10.65286/icic.v22i1.81246}
+}`;
+  if (bibtexBtn) {
+    bibtexBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(CRACKDINO_BIBTEX);
+      } catch {
+        const ta = document.createElement('textarea');
+        ta.value = CRACKDINO_BIBTEX;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+      }
+      showToast(currentLang === 'en' ? 'Copied CrackDINO BibTeX citation!' : '已复制 CrackDINO BibTeX 引用格式！');
+    });
+  }
+
+  // --- 7. Hero Metrics Count-Up Animation ---
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll('[data-countup]').forEach(el => {
+      const target = parseFloat(el.getAttribute('data-countup'));
+      const decimals = parseInt(el.getAttribute('data-decimals') || '0', 10);
+      const duration = 900;
+      const start = performance.now();
+      function tick(now) {
+        const t = Math.min(1, (now - start) / duration);
+        const eased = 1 - Math.pow(1 - t, 3);
+        const val = target * eased;
+        el.textContent = decimals > 0 ? val.toFixed(decimals) : Math.round(val);
+        if (t < 1) requestAnimationFrame(tick);
+        else el.textContent = target.toFixed(decimals);
+      }
+      requestAnimationFrame(tick);
+    });
+  }
+
+  // --- 8. Vinyl Floating Micro-Lyrics ---
+  const lyricEl = document.getElementById('vinyl-lyric');
+  const HUANHUAN_LYRICS = [
+    '♪ 缓缓爱心 缓缓安放',
+    '♪ 你眉眼弯弯 漾漾目光似水悠悠晃晃',
+    '♪ 情绪也慢慢放敞 此刻正好丢掉迷茫',
+    '♪ 像被打乱的魔方 被你还原了模样'
+  ];
+  let lyricIdx = 0;
+  setInterval(() => {
+    if (!lyricEl || !vinylPlayer || !vinylPlayer.classList.contains('playing')) return;
+    lyricIdx = (lyricIdx + 1) % HUANHUAN_LYRICS.length;
+    lyricEl.style.opacity = '0';
+    setTimeout(() => {
+      lyricEl.textContent = HUANHUAN_LYRICS[lyricIdx];
+      if (vinylPlayer.classList.contains('playing')) lyricEl.style.opacity = '1';
+    }, 260);
+  }, 5500);
 })();
 </script>
 
