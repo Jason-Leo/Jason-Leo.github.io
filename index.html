@@ -1795,6 +1795,14 @@
   }
 
   /* ===== Responsive ===== */
+  .hero-main,
+  .hero-stats,
+  .edu-card > div,
+  .intern-layout > div,
+  .pub-body,
+  .glass-card {
+    min-width: 0;
+  }
   @media (max-width: 920px) {
     .hero-card {
       grid-template-columns: 1fr;
@@ -1810,7 +1818,8 @@
     }
     .edu-photo-wrap,
     .intern-photo-wrap {
-      max-width: 360px;
+      max-width: 100%;
+      width: 100%;
     }
     .gallery-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1822,27 +1831,64 @@
   @media (max-width: 600px) {
     .navbar-wrap {
       top: 10px;
-      padding: 0 12px;
+      padding: 0 10px;
+      margin-bottom: 16px;
     }
     .navbar {
-      padding: 0 12px 0 14px;
-      height: 54px;
+      padding: 0 10px 0 12px;
+      height: 50px;
+      gap: 6px;
     }
-    .icon-pill-btn .btn-text {
+    .nav-brand {
+      font-size: 13px !important;
+      gap: 6px;
+    }
+    .nav-controls {
+      gap: 5px;
+    }
+    .icon-pill-btn {
+      width: 32px;
+      height: 32px;
+      padding: 0;
+      justify-content: center;
+    }
+    .icon-pill-btn .btn-text,
+    .icon-pill-btn .kbd-hint {
       display: none;
+    }
+    .segmented-toggle {
+      padding: 2px;
+      gap: 1px;
+    }
+    .seg-btn {
+      height: 26px;
+      min-width: 26px;
+      padding: 0 6px;
+      font-size: 11.5px;
     }
     .container {
       padding: 4px 12px 92px;
       gap: 16px;
     }
     .glass-card {
-      padding: 22px 18px;
+      padding: 20px 16px;
       border-radius: 20px;
+    }
+    .section-head {
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+    }
+    .section-title {
+      font-size: 17px;
     }
     .gallery-grid,
     .pub-subfigs,
     .repo-grid {
       grid-template-columns: 1fr;
+    }
+    .pub-subfig img {
+      height: auto;
+      max-height: 220px;
     }
     .hero-identity {
       flex-direction: column;
@@ -1855,7 +1901,46 @@
       border-radius: 22px;
     }
     .hero-name {
-      font-size: 26px;
+      font-size: 30px;
+    }
+    .contact-chip {
+      max-width: 100%;
+      font-size: 12.5px;
+      padding: 6px 11px;
+    }
+    .news-item {
+      flex-wrap: wrap;
+      gap: 6px 8px;
+      padding: 10px 12px;
+      font-size: 13.5px;
+    }
+    .news-text {
+      flex-basis: 100%;
+    }
+    .edu-timeline {
+      padding-left: 18px;
+      gap: 16px;
+    }
+    .edu-timeline::before {
+      left: 5px;
+    }
+    .edu-dot {
+      left: -17px;
+      top: 18px;
+      width: 12px;
+      height: 12px;
+      border-width: 2.5px;
+    }
+    .edu-card {
+      padding: 16px;
+      gap: 14px;
+    }
+    .edu-emblem {
+      width: 44px;
+      height: 44px;
+    }
+    .edu-school {
+      font-size: 15.5px;
     }
     .intern-item {
       padding: 16px;
@@ -1865,9 +1950,21 @@
       text-align: center;
     }
     .vinyl-player {
-      right: 14px;
-      bottom: 14px;
-      padding: 6px 12px 6px 6px;
+      right: 12px;
+      bottom: 12px;
+      padding: 6px 11px 6px 6px;
+      gap: 9px;
+    }
+  }
+  @media (max-width: 400px) {
+    #print-btn {
+      display: none;
+    }
+    .stat-tile {
+      padding: 14px 15px;
+    }
+    .stat-value {
+      font-size: 22px;
     }
   }
 
